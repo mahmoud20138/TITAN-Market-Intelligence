@@ -1,0 +1,58 @@
+mcpServers:
+  - name: New MCP server
+    command: npx
+    args:
+      - -y
+      - <your-mcp-server>
+    env: {}
+
+  # 1. LOCAL FILESYSTEM - Read, write, and search your local files
+  - name: filesystem
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-filesystem"
+      - /path/to/allowed/directory  # Replace with your actual path
+    env: {}
+
+  # 2. MEMORY - Persistent local storage for the AI to "remember" things across chats
+  - name: memory
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-memory"
+    env: {}
+
+  # 3. SEQUENTIAL THINKING - Helps the AI perform complex, multi-step reasoning
+  - name: sequential-thinking
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-sequential-thinking"
+    env: {}
+
+  # 4. PUPPETEER - Local browser automation (requires no key, uses your local engine)
+  - name: puppeteer
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-puppeteer"
+    env: {}
+
+  # 5. SQLITE - Query and manage local database files
+  - name: sqlite
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-sqlite"
+      - --db-path
+      - ./my-database.db # Specify your local DB path
+    env: {}
+
+  # 6. FETCH - Grabs raw HTML or Markdown from the web without a search API key
+  - name: fetch
+    command: npx
+    args:
+      - -y
+      - "@modelcontextprotocol/server-fetch"
+    env: {}

@@ -1,0 +1,133 @@
+{% extends "components/base.html" %}
+
+{% block title %}TITAN - Instruments{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Instruments</h1>
+    <div class="page-actions">
+        <select class="filter-select" id="filter-asset-class">
+            <option value="">All Asset Classes</option>
+            <option value="forex">Forex</option>
+            <option value="metals">Metals</option>
+            <option value="indices">Indices</option>
+            <option value="crypto">Crypto</option>
+        </select>
+        <button class="btn btn-primary" onclick="loadInstruments()">Refresh</button>
+    </div>
+</div>
+
+<div class="instruments-grid" id="instruments-grid">
+    <div class="loading-state">
+        <div class="spinner"></div>
+        <div>Loading instruments...</div>
+    </div>
+</div>
+
+<div class="section" style="margin-top: var(--space-lg)">
+    <div class="section-header">
+        <h2>Instrument Details</h2>
+    </div>
+    <div id="instrument-detail" class="instrument-detail-panel">
+        <div class="empty-state mini">Select an instrument above to view details.</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadInstruments() {
+    try {
+        const resp = await fetch('/api/v1/instruments');
+        const data = await resp.json();
+        const grid = document.getElementById('instruments-grid');
+
+        if (data.instruments && data.instruments.length > 0) {
+            grid.innerHTML = data.instruments.map(symbol => `
+                <div class="instrument-card" onclick="loadInstrumentDetail('${symbol}')">
+                    <div class="instrument-symbol">${symbol}</div>
+                    <div class="instrument-class">${getAssetClass(symbol)}</div>
+                </div>
+            `).join('');
+        } else {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">&#x1F4B1;</div>
+                    <div class="empty-text">No instruments configured.</div>
+                </div>
+            `;
+        }
+    } catch (err) {
+        document.getElementById('instruments-grid').innerHTML = `
+            <div class="empty-state">
+                <div class="empty-text">Failed to load: ${err.message}</div>
+            </div>
+        `;
+    }
+}
+
+async function loadInstrumentDetail(symbol) {
+    const panel = document.getElementById('instrument-detail');
+    panel.innerHTML = '<div class="loading-state"><div class="spinner"></div></div>';
+
+    try {
+        const resp = await fetch(`/api/v1/instruments/${symbol}`);
+        const data = await resp.json();
+
+        if (data.error) {
+            panel.innerHTML = `<div class="empty-state mini">${data.error}</div>`;
+            return;
+        }
+
+        panel.innerHTML = `
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Symbol</div>
+                    <div class="detail-value">${data.symbol}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Name</div>
+                    <div class="detail-value">${data.name || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Asset Class</div>
+                    <div class="detail-value">${data.asset_class || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Digits</div>
+                    <div class="detail-value">${data.digits || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Pip Value</div>
+                    <div class="detail-value">${data.pip_value || 'N/A'}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Active</div>
+                    <div class="detail-value">${data.is_active ? 'Yes' : 'No'}</div>
+                </div>
+            </div>
+            <div style="margin-top: var(--space-md)">
+                <button class="btn btn-primary" onclick="analyzeInstrument('${data.symbol}')">Analyze ${data.symbol}</button>
+            </div>
+        `;
+    } catch (err) {
+        panel.innerHTML = `<div class="empty-state mini">Error: ${err.message}</div>`;
+    }
+}
+
+async function analyzeInstrument(symbol) {
+    const resp = await fetch(`/api/v1/instruments/${symbol}/analysis`);
+    const data = await resp.json();
+    alert(`Analysis for ${symbol}: ${data.analysis}`);
+}
+
+function getAssetClass(symbol) {
+    if (symbol.startsWith('XAU') || symbol.startsWith('XAG')) return 'Metals';
+    if (symbol.includes('BTC') || symbol.includes('ETH')) return 'Crypto';
+    if (symbol.endsWith('30') || symbol.endsWith('500') || symbol.includes('NAS')) return 'Indices';
+    return 'Forex';
+}
+
+document.addEventListener('DOMContentLoaded', loadInstruments);
+</script>
+{% endblock %}

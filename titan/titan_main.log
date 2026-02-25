@@ -1,0 +1,507 @@
+INFO:titan:============================================================
+INFO:titan:TITAN MARKET INTELLIGENCE v1.0 Starting
+INFO:titan:============================================================
+INFO:titan:Initializing MT5 Bridge...
+INFO:mt5_bridge:MT5 connected successfully
+INFO:titan:MT5 Bridge connected
+INFO:titan:Loading instrument metadata...
+INFO:mt5_bridge:Symbol EURUSD -> EURUSDm on this broker
+INFO:mt5_bridge:Symbol GBPUSD -> GBPUSDm on this broker
+INFO:mt5_bridge:Symbol USDJPY -> USDJPYm on this broker
+INFO:mt5_bridge:Symbol XAUUSD -> XAUUSDm on this broker
+INFO:data_manager:Loaded metadata for 4 instruments
+INFO:titan:Loaded 4 instruments
+INFO:titan:Initializing senior analysts...
+INFO:titan:Initializing CIO...
+INFO:titan:CIO initialized with 10 analysts
+INFO:titan:Starting CIO and all subsystems...
+INFO:cio:CIO starting
+INFO:scan_scheduler:Scan scheduler starting
+INFO:scan_scheduler:Job registered: pulse_scan (ScanType.PULSE)
+INFO:scan_scheduler:Job registered: standard_scan (ScanType.STANDARD)
+INFO:scan_scheduler:Job registered: deep_scan (ScanType.DEEP)
+INFO:cio:CIO started, scan jobs registered
+INFO:titan:============================================================
+INFO:titan:TITAN MARKET INTELLIGENCE initialization complete
+INFO:titan:============================================================
+INFO:titan:System ready. Waiting for scan triggers...
+INFO:data_manager:Loaded metadata for 4 instruments
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: standard_scan (ScanType.STANDARD)
+INFO:cio:Starting [] scan
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for T: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for N: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for R: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+INFO:cio:[] scan completed
+INFO:scan_scheduler:Job completed: standard_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: standard_scan (ScanType.STANDARD)
+INFO:cio:Starting [] scan
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for T: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for N: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for R: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+INFO:cio:[] scan completed
+INFO:scan_scheduler:Job completed: standard_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: standard_scan (ScanType.STANDARD)
+INFO:cio:Starting [] scan
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for T: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for N: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for R: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+INFO:cio:[] scan completed
+INFO:scan_scheduler:Job completed: standard_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: standard_scan (ScanType.STANDARD)
+INFO:cio:Starting [] scan
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for T: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for N: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+WARNING:cio:Insufficient analysts for A: 0/10
+WARNING:cio:Insufficient analysts for R: 0/10
+WARNING:cio:Insufficient analysts for D: 0/10
+INFO:cio:[] scan completed
+INFO:scan_scheduler:Job completed: standard_scan
+INFO:scan_scheduler:Executing job: deep_scan (ScanType.DEEP)
+INFO:cio:Starting [] scan
+WARNING:cio:Insufficient analysts for D: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+WARNING:cio:Insufficient analysts for P: 0/10
+INFO:cio:[] scan completed
+INFO:scan_scheduler:Job completed: deep_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan
+INFO:scan_scheduler:Executing job: pulse_scan (ScanType.PULSE)
+INFO:cio:Starting ['EURUSD', 'GBPUSD', 'USDJPY'] scan
+WARNING:cio:Insufficient analysts for P: 0/10
+WARNING:cio:Insufficient analysts for U: 0/10
+WARNING:cio:Insufficient analysts for L: 0/10
+WARNING:cio:Insufficient analysts for S: 0/10
+WARNING:cio:Insufficient analysts for E: 0/10
+INFO:cio:['EURUSD', 'GBPUSD', 'USDJPY'] scan completed
+INFO:scan_scheduler:Job completed: pulse_scan

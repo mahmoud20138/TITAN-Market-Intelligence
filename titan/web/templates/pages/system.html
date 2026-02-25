@@ -1,0 +1,208 @@
+{% extends "components/base.html" %}
+
+{% block title %}TITAN - System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>System Status</h1>
+    <div class="page-actions">
+        <button class="btn btn-primary" onclick="refreshSystem()">Refresh</button>
+    </div>
+</div>
+
+<!-- System Health Overview -->
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-value" id="sys-status">--</div>
+        <div class="stat-label">System Status</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="sys-analysts">0</div>
+        <div class="stat-label">Analysts Loaded</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="sys-active-recs">0</div>
+        <div class="stat-label">Active Recommendations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="sys-uptime">--</div>
+        <div class="stat-label">API Status</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Component Health -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Component Health</h2>
+        </div>
+        <div id="health-grid" class="health-grid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <div>Checking health...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent Status -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Agents</h2>
+        </div>
+        <div id="agents-list" class="agents-list">
+            {% if agents %}
+                {% for agent in agents %}
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <span class="agent-name">{{ agent.name }}</span>
+                        <span class="agent-status status-{{ agent.status|lower }}">{{ agent.status }}</span>
+                    </div>
+                    <div class="agent-id">{{ agent.id }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state mini">
+                    <div class="empty-text">No agents loaded. Start main.py to initialize the system.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Scan Controls -->
+<div class="section" style="margin-top: var(--space-lg)">
+    <div class="section-header">
+        <h2>Scan Controls</h2>
+    </div>
+    <div class="scan-panel">
+        <div class="scan-buttons">
+            <button class="btn btn-secondary" onclick="triggerScan('PULSE')">Pulse Scan (Quick)</button>
+            <button class="btn btn-secondary" onclick="triggerScan('STANDARD')">Standard Scan</button>
+            <button class="btn btn-primary" onclick="triggerScan('DEEP')">Deep Scan</button>
+            <button class="btn btn-secondary" onclick="triggerScan('STRATEGIC')">Strategic Scan</button>
+        </div>
+        <div id="scan-result" class="scan-result"></div>
+    </div>
+</div>
+
+<!-- Event Log -->
+<div class="section" style="margin-top: var(--space-lg)">
+    <div class="section-header">
+        <h2>Event Log</h2>
+        <button class="btn btn-secondary" onclick="loadEventLog()">Refresh Log</button>
+    </div>
+    <div id="event-log" class="event-log">
+        <div class="empty-state mini">
+            <div class="empty-text">Click refresh to load event log.</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function refreshSystem() {
+    // Load system status
+    try {
+        const statusResp = await fetch('/api/v1/system/status');
+        const status = await statusResp.json();
+        document.getElementById('sys-status').textContent = status.status || 'unknown';
+        document.getElementById('sys-analysts').textContent = status.analysts_loaded || 0;
+        document.getElementById('sys-active-recs').textContent = status.active_recommendations || 0;
+    } catch (err) {
+        document.getElementById('sys-status').textContent = 'ERROR';
+    }
+
+    // Load health
+    try {
+        const healthResp = await fetch('/api/v1/system/health');
+        const health = await healthResp.json();
+        const grid = document.getElementById('health-grid');
+
+        const components = health.overall || {};
+        grid.innerHTML = Object.entries(components).map(([name, status]) => `
+            <div class="health-item">
+                <div class="health-dot ${status === 'HEALTHY' ? 'health-ok' : 'health-warn'}"></div>
+                <span class="health-name">${name.replace(/_/g, ' ')}</span>
+                <span class="health-status">${status}</span>
+            </div>
+        `).join('');
+
+        document.getElementById('sys-uptime').textContent = 'Online';
+    } catch (err) {
+        document.getElementById('sys-uptime').textContent = 'Offline';
+        document.getElementById('health-grid').innerHTML = `
+            <div class="empty-state mini"><div class="empty-text">Cannot reach API</div></div>
+        `;
+    }
+
+    // Load agents
+    try {
+        const agentsResp = await fetch('/api/v1/system/agents');
+        const agentsData = await agentsResp.json();
+        const agentsList = document.getElementById('agents-list');
+
+        if (agentsData.agents && agentsData.agents.length > 0) {
+            agentsList.innerHTML = agentsData.agents.map(agent => `
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <span class="agent-name">${agent.name}</span>
+                        <span class="agent-status status-healthy">${agent.status}</span>
+                    </div>
+                    <div class="agent-id">${agent.id}</div>
+                </div>
+            `).join('');
+        }
+    } catch (err) {
+        console.error('Agent load error:', err);
+    }
+}
+
+async function triggerScan(scanType) {
+    const resultEl = document.getElementById('scan-result');
+    resultEl.innerHTML = `<div class="scan-running">Running ${scanType} scan...</div>`;
+
+    try {
+        const resp = await fetch(`/api/v1/system/scan/trigger?scan_type=${scanType}`, {method: 'POST'});
+        const data = await resp.json();
+
+        if (data.status === 'completed') {
+            resultEl.innerHTML = `
+                <div class="scan-success">
+                    ${scanType} scan completed. ${data.recommendations_generated} recommendations generated.
+                </div>
+            `;
+        } else {
+            resultEl.innerHTML = `<div class="scan-error">${data.error || 'Scan failed'}</div>`;
+        }
+    } catch (err) {
+        resultEl.innerHTML = `<div class="scan-error">Error: ${err.message}</div>`;
+    }
+}
+
+async function loadEventLog() {
+    try {
+        const resp = await fetch('/api/v1/system/event-log?limit=30');
+        const data = await resp.json();
+        const logEl = document.getElementById('event-log');
+
+        if (data.events && data.events.length > 0) {
+            logEl.innerHTML = data.events.map(ev => `
+                <div class="event-item">
+                    <span class="event-time">${ev.timestamp || '--'}</span>
+                    <span class="event-source">${ev.source || '--'}</span>
+                    <span class="event-type">${ev.type || '--'}</span>
+                    <span class="event-msg">${ev.category || '--'}</span>
+                </div>
+            `).join('');
+        } else {
+            logEl.innerHTML = '<div class="empty-state mini"><div class="empty-text">No events recorded.</div></div>';
+        }
+    } catch (err) {
+        document.getElementById('event-log').innerHTML = `<div class="empty-state mini"><div class="empty-text">Error: ${err.message}</div></div>`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', refreshSystem);
+</script>
+{% endblock %}

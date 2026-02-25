@@ -1,0 +1,208 @@
+{% extends "components/base.html" %}
+
+{% block title %}TITAN - Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stats Bar -->
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-value" id="active-recs">{{ active_recs or 0 }}</div>
+        <div class="stat-label">Active Recommendations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="today-signals">0</div>
+        <div class="stat-label">Today's Signals</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="hit-rate">--%</div>
+        <div class="stat-label">Hit Rate (7d)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="avg-conviction">0.0</div>
+        <div class="stat-label">Avg Conviction</div>
+    </div>
+</div>
+
+<!-- Two-column layout -->
+<div class="dashboard-grid">
+    <!-- Left: Recommendations -->
+    <div class="section recommendations-section">
+        <div class="section-header">
+            <h2>Active Recommendations</h2>
+            <div class="scan-controls">
+                <button class="btn btn-primary" id="btn-deep-scan" onclick="triggerScan('DEEP')">
+                    Run Deep Scan
+                </button>
+                <button class="btn btn-secondary" id="btn-pulse" onclick="triggerScan('PULSE')">
+                    Quick Pulse
+                </button>
+            </div>
+        </div>
+
+        <div id="recommendations-list" class="recommendations-list">
+            <div class="empty-state">
+                <div class="empty-icon">&#x1F4CA;</div>
+                <div class="empty-text">No recommendations yet.<br>Start a scan to begin analysis.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Analysis Details -->
+    <div class="section analysis-section">
+        <div class="section-header">
+            <h2>Market Overview</h2>
+        </div>
+
+        <!-- Regime -->
+        <div class="info-card">
+            <div class="info-card-header">
+                <h3>Market Regime</h3>
+                <span class="info-badge" id="regime-badge">DETECTING</span>
+            </div>
+            <div class="info-card-body">
+                <div class="regime-value" id="regime-value">Awaiting Data</div>
+                <div class="regime-detail">Regime detection from Quantitative analyst</div>
+            </div>
+        </div>
+
+        <!-- Risk Regime -->
+        <div class="info-card">
+            <div class="info-card-header">
+                <h3>Risk Regime</h3>
+                <span class="info-badge" id="risk-regime-badge">UNKNOWN</span>
+            </div>
+            <div class="info-card-body">
+                <div class="regime-value" id="risk-regime-value">Awaiting Data</div>
+            </div>
+        </div>
+
+        <!-- Session -->
+        <div class="info-card">
+            <div class="info-card-header">
+                <h3>Current Session</h3>
+            </div>
+            <div class="info-card-body">
+                <div class="session-indicator" id="session-indicator">
+                    <div class="session-dot"></div>
+                    <span id="session-name">OFF_SESSION</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Opportunities -->
+        <div class="info-card">
+            <div class="info-card-header">
+                <h3>Top Opportunities</h3>
+            </div>
+            <div class="info-card-body" id="opportunities-list">
+                <div class="empty-state mini">Waiting for scan data...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scan Status Toast -->
+<div id="scan-toast" class="toast hidden">
+    <span id="scan-toast-text">Scanning...</span>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Load recommendations on page load
+document.addEventListener('DOMContentLoaded', loadRecommendations);
+
+async function loadRecommendations() {
+    try {
+        const resp = await fetch('/api/v1/recommendations');
+        const data = await resp.json();
+        if (data.recommendations && data.recommendations.length > 0) {
+            const listEl = document.getElementById('recommendations-list');
+            const emptyState = listEl.querySelector('.empty-state');
+            if (emptyState) emptyState.remove();
+
+            data.recommendations.forEach(rec => {
+                addRecommendationCard(rec);
+            });
+
+            document.getElementById('active-recs').textContent = data.total;
+        }
+
+        // Load system status
+        const statusResp = await fetch('/api/v1/system/status');
+        const statusData = await statusResp.json();
+        document.getElementById('active-recs').textContent = statusData.active_recommendations || 0;
+    } catch (err) {
+        console.error('Failed to load recommendations:', err);
+    }
+}
+
+function addRecommendationCard(rec) {
+    const listEl = document.getElementById('recommendations-list');
+
+    const card = document.createElement('div');
+    card.className = 'signal-card';
+    card.id = 'rec-' + rec.id;
+    const stars = Array(5).fill(0).map((_, i) => i < rec.conviction_stars ? '\u2605' : '\u2606').join('');
+    const verdictClass = (rec.recommendation || rec.verdict || '').toLowerCase().replace(/_/g, '-');
+    card.innerHTML = `
+        <div class="signal-header">
+            <span class="symbol">${rec.symbol}</span>
+            <span class="verdict verdict-${verdictClass}">${rec.recommendation || rec.verdict}</span>
+            <span class="stars">${stars}</span>
+            <span class="confidence-pct">${rec.confidence_pct}%</span>
+        </div>
+        <div class="confidence-bar">
+            <div class="confidence-fill" style="width: ${rec.confidence_pct}%"></div>
+        </div>
+        <div class="signal-meta">
+            <span class="time-horizon">${rec.time_horizon || 'N/A'}</span>
+            <span class="rec-id">${rec.id}</span>
+        </div>
+    `;
+    listEl.insertBefore(card, listEl.firstChild);
+}
+
+async function triggerScan(scanType) {
+    const btn = scanType === 'DEEP' ? document.getElementById('btn-deep-scan') : document.getElementById('btn-pulse');
+    const origText = btn.textContent;
+    btn.textContent = 'Scanning...';
+    btn.disabled = true;
+
+    try {
+        const resp = await fetch(`/api/v1/system/scan/trigger?scan_type=${scanType}`, {method: 'POST'});
+        const data = await resp.json();
+
+        if (data.status === 'completed' && data.recommendations) {
+            const listEl = document.getElementById('recommendations-list');
+            const emptyState = listEl.querySelector('.empty-state');
+            if (emptyState) emptyState.remove();
+
+            data.recommendations.forEach(rec => {
+                // Remove old card if exists
+                const old = document.getElementById('rec-' + rec.id);
+                if (old) old.remove();
+                addRecommendationCard(rec);
+            });
+
+            document.getElementById('active-recs').textContent = data.recommendations_generated;
+            showToast(`Scan complete: ${data.recommendations_generated} recommendations generated`);
+        } else if (data.error) {
+            showToast(data.error);
+        }
+    } catch (err) {
+        showToast('Scan failed: ' + err.message);
+    } finally {
+        btn.textContent = origText;
+        btn.disabled = false;
+    }
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('scan-toast');
+    document.getElementById('scan-toast-text').textContent = msg;
+    toast.classList.remove('hidden');
+    setTimeout(() => toast.classList.add('hidden'), 4000);
+}
+</script>
+{% endblock %}

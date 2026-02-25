@@ -1,0 +1,216 @@
+# ════════════════════════════════════════════════════════════════
+# TITAN MARKET INTELLIGENCE - Instruments Configuration
+# ════════════════════════════════════════════════════════════════
+
+instruments:
+  # ═══ FOREX ═══
+  EURUSD:
+    symbol: "EURUSD"
+    name: "Euro / US Dollar"
+    asset_class: "FOREX"
+    digits: 5
+    pip_value: 0.0001
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 1.0
+    commission_per_lot: 7.0
+    swap_long: -3.0
+    swap_short: -2.0
+
+  GBPUSD:
+    symbol: "GBPUSD"
+    name: "British Pound / US Dollar"
+    asset_class: "FOREX"
+    digits: 5
+    pip_value: 0.0001
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 1.2
+    commission_per_lot: 7.0
+    swap_long: -1.5
+    swap_short: -4.0
+
+  USDJPY:
+    symbol: "USDJPY"
+    name: "US Dollar / Japanese Yen"
+    asset_class: "FOREX"
+    digits: 3
+    pip_value: 0.01
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 0.9
+    commission_per_lot: 7.0
+    swap_long: 2.5
+    swap_short: -5.0
+
+  USDCHF:
+    symbol: "USDCHF"
+    name: "US Dollar / Swiss Franc"
+    asset_class: "FOREX"
+    digits: 5
+    pip_value: 0.0001
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 1.5
+    commission_per_lot: 7.0
+    swap_long: -1.0
+    swap_short: -3.0
+
+  AUDUSD:
+    symbol: "AUDUSD"
+    name: "Australian Dollar / US Dollar"
+    asset_class: "FOREX"
+    digits: 5
+    pip_value: 0.0001
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 0.8
+    commission_per_lot: 7.0
+    swap_long: -1.0
+    swap_short: -2.0
+
+  USDCAD:
+    symbol: "USDCAD"
+    name: "US Dollar / Canadian Dollar"
+    asset_class: "FOREX"
+    digits: 5
+    pip_value: 0.0001
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 0.9
+    commission_per_lot: 7.0
+    swap_long: -2.0
+    swap_short: -3.0
+
+  NZDUSD:
+    symbol: "NZDUSD"
+    name: "New Zealand Dollar / US Dollar"
+    asset_class: "FOREX"
+    digits: 5
+    pip_value: 0.0001
+    point_size: 100000
+    session_schedule:
+      asian: {start: "00:00", end: "08:00"}
+      london: {start: "07:00", end: "16:00"}
+      ny: {start: "12:00", end: "21:00"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 1.2
+    commission_per_lot: 7.0
+    swap_long: -2.5
+    swap_short: -4.0
+
+  # ═══ COMMODITIES ═══
+  XAUUSD:
+    symbol: "XAUUSD"
+    name: "Gold Spot"
+    asset_class: "COMMODITY"
+    digits: 2
+    pip_value: 0.01
+    point_size: 100
+    session_schedule:
+      asian: {start: "00:00", end: "23:59"}
+      london: {start: "00:00", end: "23:59"}
+      ny: {start: "00:00", end: "23:59"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 30
+    commission_per_lot: 0
+    swap_long: 0
+    swap_short: 0
+
+  XBRUSD:
+    symbol: "XBRUSD"
+    name: "Brent Crude Oil"
+    asset_class: "COMMODITY"
+    digits: 2
+    pip_value: 0.01
+    point_size: 1000
+    session_schedule:
+      asian: {start: "01:00", end: "23:59"}
+      london: {start: "01:00", end: "23:59"}
+      ny: {start: "01:00", end: "23:59"}
+    min_lot: 0.01
+    max_lot: 100.0
+    lot_step: 0.01
+    spread_pip_avg: 5
+    commission_per_lot: 0
+    swap_long: 0
+    swap_short: 0
+
+  # ═══ INDICES ═══
+  US30:
+    symbol: "US30"
+    name: "Dow Jones Industrial Average"
+    asset_class: "INDEX"
+    digits: 1
+    pip_value: 1.0
+    point_size: 1.0
+    session_schedule:
+      asian: {start: "01:00", end: "23:59"}
+      london: {start: "08:00", end: "16:30"}
+      ny: {start: "09:30", end: "16:00"}
+    min_lot: 0.1
+    max_lot: 1000.0
+    lot_step: 0.1
+    spread_pip_avg: 8
+    commission_per_lot: 5
+    swap_long: 0
+    swap_short: 0
+
+  US500:
+    symbol: "US500"
+    name: "S&P 500"
+    asset_class: "INDEX"
+    digits: 1
+    pip_value: 0.25
+    point_size: 1.0
+    session_schedule:
+      asian: {start: "01:00", end: "23:59"}
+      london: {start: "08:00", end: "16:30"}
+      ny: {start: "09:30", end: "16:00"}
+    min_lot: 0.1
+    max_lot: 1000.0
+    lot_step: 0.1
+    spread_pip_avg: 5
+    commission_per_lot: 5
+    swap_long: 0
+    swap_short: 0

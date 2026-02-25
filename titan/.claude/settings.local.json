@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd C:\\\\Users\\\\Mamoud\\\\Desktop\\\\TITAN MARKET INTELLIGENCE\\\\titan:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(pip install:*)",
+      "Bash(where python:*)",
+      "Bash(cd \"C:\\\\Users\\\\Mamoud\\\\Desktop\\\\TITAN MARKET INTELLIGENCE\\\\titan\" && timeout 20 python main.py 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\Mamoud\\\\Desktop\\\\TITAN MARKET INTELLIGENCE\\\\titan\" && timeout 15 python main.py 2>&1)",
+      "Bash(cd \"C:\\\\Users\\\\Mamoud\\\\Desktop\\\\TITAN MARKET INTELLIGENCE\\\\titan\" && python test_ai.py 2>&1)",
+      "Bash(cd \"C:/Users/Mamoud/Desktop/TITAN MARKET INTELLIGENCE/titan\" && echo \"\" | timeout 30 python run_and_test.py 2>&1)",
+      "Bash(cd \"C:/Users/Mamoud/Desktop/TITAN MARKET INTELLIGENCE/titan\" && timeout 10 python -c \"\nfrom web.app import app\nprint\\('App imported successfully'\\)\nprint\\('Routes:'\\)\nfor route in app.routes:\n    print\\(f'  {route}'\\)\n\" 2>&1)"
+    ]
+  }
+}

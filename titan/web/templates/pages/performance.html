@@ -1,0 +1,153 @@
+{% extends "components/base.html" %}
+
+{% block title %}TITAN - Performance{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Performance</h1>
+    <div class="page-actions">
+        <select class="filter-select" id="filter-days" onchange="loadPerformance()">
+            <option value="7">Last 7 Days</option>
+            <option value="30" selected>Last 30 Days</option>
+            <option value="90">Last 90 Days</option>
+        </select>
+    </div>
+</div>
+
+<!-- Performance Summary Cards -->
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-value" id="perf-total">0</div>
+        <div class="stat-label">Total Recommendations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="perf-hit-rate">0%</div>
+        <div class="stat-label">Hit Rate</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="perf-avg-conviction">0.0</div>
+        <div class="stat-label">Avg Conviction</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="perf-return">0.0%</div>
+        <div class="stat-label">Total Return</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Equity Curve -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Equity Curve</h2>
+        </div>
+        <div id="equity-curve-container" class="chart-container">
+            <div class="empty-state mini">
+                <div class="empty-text">Equity curve will display after sufficient recommendation history.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance by Analyst -->
+    <div class="section">
+        <div class="section-header">
+            <h2>Performance by Analyst</h2>
+        </div>
+        <div id="analyst-perf-container">
+            <div class="analyst-perf-list">
+                <div class="analyst-perf-item">
+                    <span class="analyst-name">Market Structure</span>
+                    <div class="perf-bar-wrapper">
+                        <div class="perf-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="perf-value">--</span>
+                </div>
+                <div class="analyst-perf-item">
+                    <span class="analyst-name">Quantitative</span>
+                    <div class="perf-bar-wrapper">
+                        <div class="perf-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="perf-value">--</span>
+                </div>
+                <div class="analyst-perf-item">
+                    <span class="analyst-name">Macro Strategy</span>
+                    <div class="perf-bar-wrapper">
+                        <div class="perf-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="perf-value">--</span>
+                </div>
+                <div class="analyst-perf-item">
+                    <span class="analyst-name">Sentiment Flow</span>
+                    <div class="perf-bar-wrapper">
+                        <div class="perf-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="perf-value">--</span>
+                </div>
+                <div class="analyst-perf-item">
+                    <span class="analyst-name">Volatility Regime</span>
+                    <div class="perf-bar-wrapper">
+                        <div class="perf-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="perf-value">--</span>
+                </div>
+                <div class="analyst-perf-item">
+                    <span class="analyst-name">Cross Asset</span>
+                    <div class="perf-bar-wrapper">
+                        <div class="perf-bar" style="width: 0%"></div>
+                    </div>
+                    <span class="perf-value">--</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Performance by Asset -->
+<div class="section" style="margin-top: var(--space-lg)">
+    <div class="section-header">
+        <h2>Performance by Asset</h2>
+    </div>
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Recommendations</th>
+                    <th>Hit Rate</th>
+                    <th>Avg Conviction</th>
+                    <th>Best Signal</th>
+                </tr>
+            </thead>
+            <tbody id="asset-perf-body">
+                <tr>
+                    <td colspan="5" class="table-empty">No performance data yet. Scan results will populate this table.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadPerformance() {
+    const days = document.getElementById('filter-days').value;
+
+    try {
+        const resp = await fetch(`/api/v1/performance/summary?days=${days}`);
+        const data = await resp.json();
+
+        document.getElementById('perf-total').textContent = data.total_recommendations || 0;
+        document.getElementById('perf-hit-rate').textContent = (data.hit_rate || 0) + '%';
+        document.getElementById('perf-avg-conviction').textContent = (data.avg_conviction || 0).toFixed(1);
+
+        const curveResp = await fetch(`/api/v1/performance/equity-curve?days=${days}`);
+        const curveData = await curveResp.json();
+        document.getElementById('perf-return').textContent = (curveData.total_return_pct || 0).toFixed(1) + '%';
+    } catch (err) {
+        console.error('Performance load error:', err);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadPerformance);
+</script>
+{% endblock %}

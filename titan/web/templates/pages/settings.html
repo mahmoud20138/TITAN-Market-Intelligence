@@ -1,0 +1,310 @@
+{% extends "components/base.html" %}
+
+{% block title %}Settings - TITAN{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Settings</h1>
+    <p class="page-subtitle">Configure LLM providers, data sources, and system options</p>
+</div>
+
+<!-- Status Banner -->
+<div id="settings-banner" class="settings-banner" style="display:none;"></div>
+
+<!-- LLM Configuration -->
+<section class="settings-section">
+    <h2 class="section-title">LLM / AI Configuration</h2>
+    <div class="settings-card">
+        <div class="settings-row">
+            <label>Active Provider</label>
+            <select id="llm-provider" class="settings-input">
+                <option value="ollama">Ollama (Local)</option>
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="zai">ZAI (HuggingFace / Together / Fireworks)</option>
+            </select>
+        </div>
+        <div class="settings-row">
+            <label>Model</label>
+            <input type="text" id="llm-model" class="settings-input" placeholder="e.g. lfm2.5-thinking:latest">
+        </div>
+        <div class="settings-row">
+            <label>Max Tokens</label>
+            <input type="number" id="llm-max-tokens" class="settings-input" value="1000" min="100" max="32000">
+        </div>
+        <div class="settings-row">
+            <label>Temperature</label>
+            <input type="number" id="llm-temperature" class="settings-input" value="0.7" min="0" max="2" step="0.1">
+        </div>
+    </div>
+</section>
+
+<!-- Ollama Settings -->
+<section class="settings-section" id="section-ollama">
+    <h2 class="section-title">Ollama Settings</h2>
+    <div class="settings-card">
+        <div class="settings-row">
+            <label>Enabled</label>
+            <input type="checkbox" id="ollama-enabled" class="settings-checkbox" checked>
+        </div>
+        <div class="settings-row">
+            <label>Base URL</label>
+            <input type="text" id="ollama-base-url" class="settings-input" value="http://localhost:11434">
+        </div>
+        <div class="settings-row">
+            <label>Model</label>
+            <input type="text" id="ollama-model" class="settings-input" placeholder="lfm2.5-thinking:latest">
+        </div>
+        <div class="settings-row">
+            <label>Timeout (seconds)</label>
+            <input type="number" id="ollama-timeout" class="settings-input" value="120" min="10" max="600">
+        </div>
+        <div class="settings-row">
+            <button class="btn btn-sm" onclick="testProvider('ollama')">Test Connection</button>
+            <span id="ollama-test-result" class="test-result"></span>
+        </div>
+    </div>
+</section>
+
+<!-- OpenAI Settings -->
+<section class="settings-section" id="section-openai">
+    <h2 class="section-title">OpenAI Settings</h2>
+    <div class="settings-card">
+        <div class="settings-row">
+            <label>Enabled</label>
+            <input type="checkbox" id="openai-enabled" class="settings-checkbox">
+        </div>
+        <div class="settings-row">
+            <label>API Key</label>
+            <input type="password" id="openai-api-key" class="settings-input" placeholder="sk-...">
+        </div>
+        <div class="settings-row">
+            <label>Model</label>
+            <input type="text" id="openai-model" class="settings-input" value="gpt-4">
+        </div>
+        <div class="settings-row">
+            <label>Organization</label>
+            <input type="text" id="openai-organization" class="settings-input" placeholder="(optional)">
+        </div>
+        <div class="settings-row">
+            <button class="btn btn-sm" onclick="testProvider('openai')">Test Connection</button>
+            <span id="openai-test-result" class="test-result"></span>
+        </div>
+    </div>
+</section>
+
+<!-- Anthropic Settings -->
+<section class="settings-section" id="section-anthropic">
+    <h2 class="section-title">Anthropic Settings</h2>
+    <div class="settings-card">
+        <div class="settings-row">
+            <label>Enabled</label>
+            <input type="checkbox" id="anthropic-enabled" class="settings-checkbox">
+        </div>
+        <div class="settings-row">
+            <label>API Key</label>
+            <input type="password" id="anthropic-api-key" class="settings-input" placeholder="sk-ant-...">
+        </div>
+        <div class="settings-row">
+            <label>Model</label>
+            <input type="text" id="anthropic-model" class="settings-input" value="claude-3-sonnet-20240229">
+        </div>
+        <div class="settings-row">
+            <button class="btn btn-sm" onclick="testProvider('anthropic')">Test Connection</button>
+            <span id="anthropic-test-result" class="test-result"></span>
+        </div>
+    </div>
+</section>
+
+<!-- ZAI Settings -->
+<section class="settings-section" id="section-zai">
+    <h2 class="section-title">ZAI Settings</h2>
+    <div class="settings-card">
+        <div class="settings-row">
+            <label>Enabled</label>
+            <input type="checkbox" id="zai-enabled" class="settings-checkbox">
+        </div>
+        <div class="settings-row">
+            <label>Backend</label>
+            <select id="zai-backend" class="settings-input">
+                <option value="huggingface">HuggingFace</option>
+                <option value="together">Together AI</option>
+                <option value="fireworks">Fireworks</option>
+                <option value="replicate">Replicate</option>
+                <option value="custom">Custom</option>
+            </select>
+        </div>
+        <div class="settings-row">
+            <label>API Key</label>
+            <input type="password" id="zai-api-key" class="settings-input" placeholder="API key">
+        </div>
+        <div class="settings-row">
+            <label>Model</label>
+            <input type="text" id="zai-model" class="settings-input" value="HuggingFaceH4/zephyr-7b-beta">
+        </div>
+        <div class="settings-row">
+            <label>Base URL (custom)</label>
+            <input type="text" id="zai-base-url" class="settings-input" placeholder="(optional)">
+        </div>
+        <div class="settings-row">
+            <button class="btn btn-sm" onclick="testProvider('zai')">Test Connection</button>
+            <span id="zai-test-result" class="test-result"></span>
+        </div>
+    </div>
+</section>
+
+<!-- Provider Priority -->
+<section class="settings-section">
+    <h2 class="section-title">Provider Priority</h2>
+    <div class="settings-card">
+        <p class="settings-hint">First available provider in priority order will be used as fallback.</p>
+        <div class="settings-row">
+            <label>Priority Order</label>
+            <input type="text" id="llm-priority" class="settings-input" placeholder="ollama, openai, anthropic, zai">
+        </div>
+    </div>
+</section>
+
+<!-- Save Button -->
+<div class="settings-actions">
+    <button class="btn btn-primary btn-lg" onclick="saveSettings()">Save All Settings</button>
+    <button class="btn btn-secondary btn-lg" onclick="loadSettings()">Reload</button>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showBanner(msg, type) {
+    const b = document.getElementById('settings-banner');
+    b.textContent = msg;
+    b.className = 'settings-banner settings-banner-' + type;
+    b.style.display = 'block';
+    setTimeout(() => b.style.display = 'none', 5000);
+}
+
+async function loadSettings() {
+    try {
+        const resp = await fetch('/api/v1/config/llm');
+        const data = await resp.json();
+        if (data.error) { showBanner('Failed to load: ' + data.error, 'error'); return; }
+
+        const c = data.config || {};
+        document.getElementById('llm-provider').value = c.provider || 'ollama';
+        document.getElementById('llm-model').value = c.model || '';
+        document.getElementById('llm-max-tokens').value = c.max_tokens || 1000;
+        document.getElementById('llm-temperature').value = c.temperature || 0.7;
+
+        // Ollama
+        const ol = c.ollama || {};
+        document.getElementById('ollama-enabled').checked = ol.enabled !== false;
+        document.getElementById('ollama-base-url').value = ol.base_url || 'http://localhost:11434';
+        document.getElementById('ollama-model').value = ol.model || '';
+        document.getElementById('ollama-timeout').value = ol.timeout || 120;
+
+        // OpenAI
+        const oa = c.openai || {};
+        document.getElementById('openai-enabled').checked = oa.enabled === true;
+        document.getElementById('openai-api-key').value = oa.api_key || '';
+        document.getElementById('openai-model').value = oa.model || 'gpt-4';
+        document.getElementById('openai-organization').value = oa.organization || '';
+
+        // Anthropic
+        const an = c.anthropic || {};
+        document.getElementById('anthropic-enabled').checked = an.enabled === true;
+        document.getElementById('anthropic-api-key').value = an.api_key || '';
+        document.getElementById('anthropic-model').value = an.model || 'claude-3-sonnet-20240229';
+
+        // ZAI
+        const za = c.zai || {};
+        document.getElementById('zai-enabled').checked = za.enabled === true;
+        document.getElementById('zai-backend').value = za.backend || 'huggingface';
+        document.getElementById('zai-api-key').value = za.api_key || '';
+        document.getElementById('zai-model').value = za.model || '';
+        document.getElementById('zai-base-url').value = za.base_url || '';
+
+        // Priority
+        const prio = c.provider_priority || ['ollama', 'openai', 'anthropic', 'zai'];
+        document.getElementById('llm-priority').value = prio.join(', ');
+
+        showBanner('Settings loaded', 'success');
+    } catch (e) {
+        showBanner('Error loading settings: ' + e.message, 'error');
+    }
+}
+
+async function saveSettings() {
+    const config = {
+        enabled: true,
+        provider: document.getElementById('llm-provider').value,
+        model: document.getElementById('llm-model').value,
+        max_tokens: parseInt(document.getElementById('llm-max-tokens').value),
+        temperature: parseFloat(document.getElementById('llm-temperature').value),
+        ollama: {
+            enabled: document.getElementById('ollama-enabled').checked,
+            base_url: document.getElementById('ollama-base-url').value,
+            model: document.getElementById('ollama-model').value,
+            timeout: parseInt(document.getElementById('ollama-timeout').value),
+        },
+        openai: {
+            enabled: document.getElementById('openai-enabled').checked,
+            api_key: document.getElementById('openai-api-key').value,
+            model: document.getElementById('openai-model').value,
+            organization: document.getElementById('openai-organization').value,
+        },
+        anthropic: {
+            enabled: document.getElementById('anthropic-enabled').checked,
+            api_key: document.getElementById('anthropic-api-key').value,
+            model: document.getElementById('anthropic-model').value,
+        },
+        zai: {
+            enabled: document.getElementById('zai-enabled').checked,
+            backend: document.getElementById('zai-backend').value,
+            api_key: document.getElementById('zai-api-key').value,
+            model: document.getElementById('zai-model').value,
+            base_url: document.getElementById('zai-base-url').value,
+        },
+        provider_priority: document.getElementById('llm-priority').value.split(',').map(s => s.trim()).filter(s => s),
+    };
+
+    try {
+        const resp = await fetch('/api/v1/config/llm', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(config),
+        });
+        const data = await resp.json();
+        if (data.status === 'saved') {
+            showBanner('Settings saved successfully!', 'success');
+        } else {
+            showBanner('Save failed: ' + (data.error || 'unknown'), 'error');
+        }
+    } catch (e) {
+        showBanner('Error saving: ' + e.message, 'error');
+    }
+}
+
+async function testProvider(provider) {
+    const resultEl = document.getElementById(provider + '-test-result');
+    resultEl.textContent = 'Testing...';
+    resultEl.className = 'test-result';
+    try {
+        const resp = await fetch('/api/v1/config/llm/test/' + provider, {method: 'POST'});
+        const data = await resp.json();
+        if (data.status === 'ok') {
+            resultEl.textContent = 'Connected!';
+            resultEl.className = 'test-result test-success';
+        } else {
+            resultEl.textContent = 'Failed: ' + (data.error || 'unknown');
+            resultEl.className = 'test-result test-error';
+        }
+    } catch (e) {
+        resultEl.textContent = 'Error: ' + e.message;
+        resultEl.className = 'test-result test-error';
+    }
+}
+
+// Load settings on page load
+document.addEventListener('DOMContentLoaded', loadSettings);
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TITAN Market Intelligence{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/titan.css">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="/static/js/websocket.js" defer></script>
+    <script src="/static/js/app.js" defer></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">TITAN</div>
+                <div class="tagline">Market Intelligence</div>
+            </div>
+            <div class="system-status" id="system-status">
+                <span class="status-dot status-healthy"></span>
+                <span class="status-text">System Healthy</span>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="/" class="nav-link {% if page == 'dashboard' %}nav-link-active{% endif %}">Dashboard</a>
+            <a href="/recommendations" class="nav-link {% if page == 'recommendations' %}nav-link-active{% endif %}">Recommendations</a>
+            <a href="/instruments" class="nav-link {% if page == 'instruments' %}nav-link-active{% endif %}">Instruments</a>
+            <a href="/performance" class="nav-link {% if page == 'performance' %}nav-link-active{% endif %}">Performance</a>
+            <a href="/system" class="nav-link {% if page == 'system' %}nav-link-active{% endif %}">System</a>
+            <a href="/settings" class="nav-link {% if page == 'settings' %}nav-link-active{% endif %}">Settings</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <span>TITAN Market Intelligence v1.0</span>
+                <span>&bull;</span>
+                <a href="/docs" target="_blank">API Documentation</a>
+                <span>&bull;</span>
+                <span id="last-update">Updated: --</span>
+            </div>
+        </footer>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

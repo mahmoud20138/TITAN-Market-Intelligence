@@ -1,0 +1,111 @@
+{% extends "components/base.html" %}
+
+{% block title %}TITAN - Recommendations{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Recommendations</h1>
+    <div class="page-actions">
+        <select class="filter-select" id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="ACTIVE">Active</option>
+            <option value="TARGET_HIT">Target Hit</option>
+            <option value="INVALIDATED">Invalidated</option>
+            <option value="EXPIRED">Expired</option>
+        </select>
+        <select class="filter-select" id="filter-conviction">
+            <option value="0">Min Conviction: Any</option>
+            <option value="3">3+ Stars</option>
+            <option value="4">4+ Stars</option>
+            <option value="5">5 Stars Only</option>
+        </select>
+        <button class="btn btn-primary" onclick="loadRecommendations()">Refresh</button>
+    </div>
+</div>
+
+<div class="section">
+    <div id="recs-container" class="recommendations-list">
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <div>Loading recommendations...</div>
+        </div>
+    </div>
+</div>
+
+<div class="section" style="margin-top: var(--space-lg)">
+    <div class="section-header">
+        <h2>Recommendation History</h2>
+    </div>
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Symbol</th>
+                    <th>Direction</th>
+                    <th>Conviction</th>
+                    <th>Confidence</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="recs-history-body">
+                <tr>
+                    <td colspan="6" class="table-empty">No historical data yet. Run scans to generate recommendations.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadRecommendations() {
+    try {
+        const resp = await fetch('/api/v1/recommendations?limit=50');
+        const data = await resp.json();
+        const container = document.getElementById('recs-container');
+
+        if (data.recommendations && data.recommendations.length > 0) {
+            container.innerHTML = data.recommendations.map(rec => {
+                const stars = Array(5).fill(0).map((_, i) => i < rec.conviction_stars ? '\u2605' : '\u2606').join('');
+                return `
+                    <div class="signal-card">
+                        <div class="signal-header">
+                            <span class="symbol">${rec.symbol}</span>
+                            <span class="verdict">${rec.recommendation}</span>
+                            <span class="stars">${stars}</span>
+                            <span class="confidence-pct">${rec.confidence_pct}%</span>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: ${rec.confidence_pct}%"></div>
+                        </div>
+                        <div class="signal-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Time Horizon:</span>
+                                <span class="detail-value">${rec.time_horizon || 'N/A'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } else {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">&#x1F4CB;</div>
+                    <div class="empty-text">No active recommendations.<br>Run a scan from the Dashboard to generate signals.</div>
+                </div>
+            `;
+        }
+    } catch (err) {
+        document.getElementById('recs-container').innerHTML = `
+            <div class="empty-state">
+                <div class="empty-text">Failed to load recommendations: ${err.message}</div>
+            </div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadRecommendations);
+</script>
+{% endblock %}

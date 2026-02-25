@@ -1,0 +1,262 @@
+# ════════════════════════════════════════════════════════════════
+# TITAN MARKET INTELLIGENCE - Master Configuration
+# ════════════════════════════════════════════════════════════════
+
+# ═══ SYSTEM ═══
+system:
+  name: "TITAN Market Intelligence"
+  version: "1.0.0"
+  environment: "production"  # development | staging | production
+  timezone: "UTC"
+
+  # Logging
+  logging:
+    level: "INFO"  # DEBUG | INFO | WARNING | ERROR | CRITICAL
+    format: "json"  # json | text
+    file_path: "logs/titan.log"
+    max_file_size_mb: 100
+    backup_count: 5
+
+  # Database
+  database:
+    url: "postgresql://user:password@localhost:5432/titan"
+    pool_size: 20
+    max_overflow: 10
+
+  # Redis
+  redis:
+    url: "redis://localhost:6379/0"
+    max_connections: 20
+    socket_timeout: 5
+
+  # Event Bus
+  event_bus:
+    message_history_limit: 1000
+    message_ttl_seconds: 300
+    max_subscribers_per_topic: 100
+
+# ═══ AGENTS ═══
+agents:
+  # Sub-agent settings
+  sub_agent:
+    timeout_seconds: 10
+    max_retries: 3
+    heartbeat_interval_seconds: 30
+
+  # Senior analyst settings
+  senior_analyst:
+    timeout_seconds: 30
+    min_healthy_sub_agents: 0.5  # 50% of sub-agents must be healthy
+
+  # CIO settings
+  cio:
+    timeout_seconds: 60
+    min_analysts_for_recommendation: 7
+    confidence_penalty_per_degraded_sub_agent: 0.2
+
+# ═══ SCAN SCHEDULES ═══
+schedules:
+  pulse_scan:
+    enabled: true
+    interval_seconds: 90  # 1.5 minutes
+    symbols: ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
+
+  standard_scan:
+    enabled: true
+    interval_seconds: 900  # 15 minutes
+    symbols: ["all"]
+
+  deep_scan:
+    enabled: true
+    interval_seconds: 3600  # 1 hour
+    symbols: ["all"]
+    run_all_analysts: true
+
+  strategic_scan:
+    enabled: true
+    interval_seconds: 86400  # 24 hours
+    day_of_week: 1  # Monday
+    time_utc: "00:00"
+
+  weekly_scan:
+    enabled: true
+    day_of_week: 1  # Monday
+    time_utc: "12:00"
+
+# ═══ DATA SOURCES ═══
+data_sources:
+  # MT5
+  mt5:
+    enabled: true
+    login: 0
+    password: ""
+    server: ""
+    symbol_path: ""
+
+  # External APIs
+  external_apis:
+    # Yahoo Finance
+    yahoo_finance:
+      enabled: true
+      rate_limit_requests_per_minute: 30
+
+    # Alpha Vantage
+    alpha_vantage:
+      enabled: false
+      api_key: ""
+      rate_limit_requests_per_minute: 5
+
+    # FRED
+    fred:
+      enabled: true
+      rate_limit_requests_per_minute: 120
+
+    # News APIs
+    news_apis:
+      newsapi:
+        enabled: false
+        api_key: ""
+        requests_per_day: 100
+
+    # Social APIs
+    social_apis:
+      reddit:
+        enabled: false
+        client_id: ""
+        client_secret: ""
+
+      stocktwits:
+        enabled: false
+        api_key: ""
+
+# ═══ ALERTING ═══
+alerts:
+  enabled: true
+
+  # Telegram
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+    min_conviction_stars: 3
+
+  # Email
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    smtp_user: ""
+    smtp_password: ""
+    from_address: ""
+    to_addresses: []
+
+  # Webhooks
+  webhooks:
+    discord:
+      enabled: false
+      url: ""
+      min_conviction_stars: 4
+
+    slack:
+      enabled: false
+      url: ""
+      min_conviction_stars: 4
+
+# ═══ INSTRUMENTS ═══
+instruments:
+  # Default scan instruments
+  default_symbols:
+    forex:
+      - EURUSD
+      - GBPUSD
+      - USDJPY
+      - USDCHF
+      - AUDUSD
+      - USDCAD
+      - NZDUSD
+      - EURGBP
+      - EURJPY
+      - GBPJPY
+
+    commodities:
+      - XAUUSD  # Gold
+      - XAGUSD  # Silver
+      - XBRUSD  # Brent Oil
+      - XWTUSD  # WTI Oil
+
+    indices:
+      - US30
+      - US500
+      - NAS100
+      - GER40
+      - UK100
+      - JPN225
+
+# ═══ PERFORMANCE ═══
+performance:
+  # Caching
+  cache:
+    l1_memory_max_size: 1000
+    l2_redis_ttl_seconds: 300
+    enable_l3_database: true
+
+  # Parallel execution
+  parallel:
+    max_worker_threads: 10
+    sub_agent_concurrency: 10
+    data_fetch_concurrency: 5
+
+# ═══ LLM / AI ═══
+llm:
+  enabled: true
+  provider: "ollama"  # ollama | openai | anthropic | zai
+  model: "lfm2.5-thinking:latest"  # Use your available model
+  max_tokens: 1000
+  temperature: 0.7
+
+  # Ollama (local LLM) - DEFAULT
+  ollama:
+    enabled: true
+    base_url: "http://localhost:11434"
+    model: "lfm2.5-thinking:latest"
+    timeout: 120
+    # Your available models: hf.co/unsloth/GLM-4.7-Flash-GGUF:Q4_K_M, lfm2.5-thinking:latest
+    # Pull new models: ollama pull llama3, ollama pull mistral, ollama pull phi3
+
+  # OpenAI (GPT-4, GPT-3.5)
+  openai:
+    enabled: false
+    api_key: ""
+    model: "gpt-4"
+    organization: ""
+
+  # Anthropic (Claude)
+  anthropic:
+    enabled: false
+    api_key: ""
+    model: "claude-3-sonnet-20240229"
+
+  # Z AI (Zephyr via HuggingFace, Together AI, Fireworks, etc.)
+  zai:
+    enabled: false
+    backend: "huggingface"  # huggingface | together | fireworks | replicate | custom
+    api_key: ""
+    model: "HuggingFaceH4/zephyr-7b-beta"
+    base_url: ""
+
+  # Provider priority (first available wins)
+  provider_priority:
+    - ollama
+    - openai
+    - anthropic
+    - zai
+
+# ═══ MACHINE LEARNING ═══
+ml:
+  enabled: true
+  model_path: "ml/saved_models"
+  retraining_schedule:
+    enabled: false
+    day_of_week: 7  # Sunday
+    time_utc: "02:00"
+  batch_inference_enabled: true
