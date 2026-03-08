@@ -316,7 +316,7 @@ class MT5Bridge:
                 self._logger.error("Failed to get symbols list")
                 return []
 
-            return list(symbols)
+            return [s.name for s in symbols]
 
     def shutdown(self) -> None:
         """Shutdown MT5 connection."""

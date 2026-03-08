@@ -102,25 +102,23 @@ class CIO:
         Returns:
             List of recommendations generated
         """
-        self._logger.info(f"Starting {scan_type} scan", extra={"symbols": symbols})
-
-        # Determine which analysts to run based on scan type
+        target_symbols = symbols or ["EURUSD", "GBPUSD", "USDJPY", "XAUUSD"]
         analysts_to_run = self._get_analysts_for_scan(scan_type)
+        self._logger.info(f"Starting {scan_type} scan for {target_symbols}")
 
-        # Fetch real market data from MT5 for the target symbol
-        target_symbol = symbols[0] if symbols else "EURUSD"
-        market_data = None
-        context = None
+        recommendations = []
+        timeframes = ["M15", "H1", "H4", "D1", "W1"]
 
-        try:
-            timeframes = ["M15", "H1", "H4", "D1", "W1"]
-            market_data = await self.data_manager.get_price_data(target_symbol, timeframes)
-            self._logger.info(f"Fetched market data for {target_symbol}: price={market_data.current_price}")
-        except Exception as e:
-            self._logger.warning(f"Could not fetch market data for {target_symbol}: {e}")
+        for symbol in target_symbols:
+            # Fetch market data for this symbol
+            market_data = None
+            try:
+                market_data = await self.data_manager.get_price_data(symbol, timeframes)
+                self._logger.info(f"Fetched market data for {symbol}: price={market_data.current_price}")
+            except Exception as e:
+                self._logger.warning(f"Could not fetch market data for {symbol}: {e}")
 
-        # Build market context
-        try:
+            # Build market context for this symbol
             now_utc = datetime.now(timezone.utc)
             hour = now_utc.hour + now_utc.minute / 60
             session = "OFF_SESSION"
@@ -132,79 +130,43 @@ class CIO:
                 session = "NY"
 
             context = MarketContext(
-                symbol=target_symbol,
+                symbol=symbol,
                 current_price=market_data.current_price if market_data else 0.0,
                 timestamp_utc=now_utc.isoformat(),
                 current_session=session,
             )
-        except Exception as e:
-            self._logger.warning(f"Could not build market context: {e}")
 
-        # Collect reports from analysts
-        analyst_reports = {}
-        tasks = {}
-
-        for analyst_id in analysts_to_run:
-            if analyst_id in self.analysts:
-                tasks[analyst_id] = asyncio.create_task(
-                    self.analysts[analyst_id].run_analysis(
-                        target_symbol,
-                        market_data,
-                        context,
-                    )
+            # Run analysts for this symbol
+            tasks = {
+                analyst_id: asyncio.create_task(
+                    self.analysts[analyst_id].run_analysis(symbol, market_data, context)
                 )
-
-        # Wait for all analysts with timeout
-        results = await asyncio.gather(
-            *tasks.values(),
-            return_exceptions=True,
-        )
-
-        for analyst_id, result in zip(tasks.keys(), results):
-            if isinstance(result, Exception):
-                self._logger.error(f"Analyst {analyst_id} error: {result}")
-                analyst_reports[analyst_id] = None
-            elif result is not None:
-                analyst_reports[analyst_id] = result
-
-        # Build recommendations from reports
-        recommendations = []
-
-        for symbol in (symbols or ["EURUSD"]):
-            # Create market context
-            context = MarketContext(
-                symbol=symbol,
-                current_price=0.0,  # Will be populated
-                timestamp_utc=datetime.now(timezone.utc).isoformat(),
-                regime="MEAN_REVERTING",
-            )
-
-            # Filter reports for this symbol
-            symbol_reports = {
-                analyst_id: report
-                for analyst_id, report in analyst_reports.items()
-                if report is not None
+                for analyst_id in analysts_to_run
+                if analyst_id in self.analysts
             }
 
+            results = await asyncio.gather(*tasks.values(), return_exceptions=True)
+
+            analyst_reports = {}
+            for analyst_id, result in zip(tasks.keys(), results):
+                if isinstance(result, Exception):
+                    self._logger.error(f"Analyst {analyst_id} error on {symbol}: {result}")
+                elif result is not None:
+                    analyst_reports[analyst_id] = result
+
             # Check minimum analyst count
-            valid_reports = len(symbol_reports)
-            if valid_reports < MIN_ANALYSTS_FOR_RECOMMENDATION:
+            if len(analyst_reports) < MIN_ANALYSTS_FOR_RECOMMENDATION:
                 self._logger.warning(
-                    f"Insufficient analysts for {symbol}: {valid_reports}/{len(self.analysts)}"
+                    f"Insufficient analysts for {symbol}: {len(analyst_reports)}/{len(self.analysts)}"
                 )
                 continue
 
             # Build recommendation
             try:
-                rec = await self._build_recommendation(
-                    symbol, symbol_reports, context, scan_type
-                )
+                rec = await self._build_recommendation(symbol, analyst_reports, context, scan_type)
                 recommendations.append(rec)
-
-                # Store active recommendation
                 if rec.id not in self._active_recommendations:
                     self._active_recommendations[rec.id] = rec
-
             except Exception as e:
                 self._logger.error(f"Error building recommendation for {symbol}: {e}")
 
@@ -218,33 +180,32 @@ class CIO:
     def _get_analysts_for_scan(self, scan_type: ScanType) -> List[str]:
         """
         Determine which analysts should run based on scan type.
+        Only returns analyst IDs that are actually registered.
         """
+        available = set(self.analysts.keys())
+
         if scan_type == ScanType.PULSE:
             # Pulse: Minimal analysts for quick update
-            return ["market_structure", "cross_asset"]
-
+            preferred = ["market_structure", "cross_asset"]
         elif scan_type == ScanType.STANDARD:
             # Standard: Technical + volatility + rotation
-            return [
+            preferred = [
                 "market_structure",
                 "quantitative",
                 "volatility_regime",
                 "sector_rotation",
             ]
-
-        elif scan_type == ScanType.DEEP:
-            # Deep: All analysts
+        elif scan_type in (ScanType.DEEP, ScanType.STRATEGIC, ScanType.WEEKLY):
             return list(self.analysts.keys())
+        else:
+            return []
 
-        elif scan_type == ScanType.STRATEGIC:
-            # Strategic: All analysts + weight recalibration
-            return list(self.analysts.keys())
-
-        elif scan_type == ScanType.WEEKLY:
-            # Weekly: All analysts + full review
-            return list(self.analysts.keys())
-
-        return []
+        # Filter to only available analysts; fall back to all available if too few match
+        matched = [a for a in preferred if a in available]
+        if len(matched) < MIN_ANALYSTS_FOR_RECOMMENDATION:
+            # Use all available analysts so we always meet the minimum
+            return list(available)
+        return matched
 
     async def _build_recommendation(
         self,

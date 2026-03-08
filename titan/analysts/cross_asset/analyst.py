@@ -77,8 +77,8 @@ class CrossAssetAnalyst(SeniorAnalystBase):
 
         # Currency strength
         if curr_output:
-            base_strength = curr_output.get("base_strength", 0)
-            quote_strength = curr_output.get("quote_strength", 0)
+            base_strength = self._get(curr_output, "base_strength", 0)
+            quote_strength = self._get(curr_output, "quote_strength", 0)
             strength_diff = base_strength - quote_strength
 
             if strength_diff > 2:
@@ -90,8 +90,8 @@ class CrossAssetAnalyst(SeniorAnalystBase):
 
         # Bond-Equity relationship
         if be_output:
-            be_signal = be_output.get("signal", "NEUTRAL")
-            yields_trend = be_output.get("yields_trend", "STABLE")
+            be_signal = self._get(be_output, "signal", "NEUTRAL")
+            yields_trend = self._get(be_output, "yields_trend", "STABLE")
 
             if be_signal == "RISK_ON":
                 bullish_score += 1
@@ -102,25 +102,25 @@ class CrossAssetAnalyst(SeniorAnalystBase):
 
         # Divergences
         if div_output:
-            divergences = div_output.get("active_divergences", [])
+            divergences = self._get(div_output, "active_divergences", [])
             if divergences:
                 for div in divergences[:2]:
-                    if div.get("direction") == "BULLISH":
+                    if self._get(div, "direction") == "BULLISH":
                         bullish_score += 0.5
-                        key_findings.append(f"Bullish divergence: {div.get('pair', '')}")
+                        key_findings.append(f"Bullish divergence: {self._get(div, 'pair', '')}")
                     else:
                         bearish_score += 0.5
-                        key_findings.append(f"Bearish divergence: {div.get('pair', '')}")
+                        key_findings.append(f"Bearish divergence: {self._get(div, 'pair', '')}")
 
         # Lead-lag
         if ll_output:
-            leading_asset = ll_output.get("leading_asset", "")
+            leading_asset = self._get(ll_output, "leading_asset", "")
             if leading_asset:
                 key_findings.append(f"Leading: {leading_asset}")
 
         # Commodity-FX
         if cf_output:
-            commodity_signal = cf_output.get("signal", "NEUTRAL")
+            commodity_signal = self._get(cf_output, "signal", "NEUTRAL")
             if commodity_signal == "BULLISH":
                 bullish_score += 0.5
             elif commodity_signal == "BEARISH":

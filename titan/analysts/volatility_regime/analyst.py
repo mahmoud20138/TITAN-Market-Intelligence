@@ -75,13 +75,13 @@ class VolatilityRegimeAnalyst(SeniorAnalystBase):
         # Get current regime
         current_regime = VolRegime.NORMAL
         if regime_output:
-            current_regime = regime_output.get("regime", VolRegime.NORMAL)
+            current_regime = self._get(regime_output, "regime", VolRegime.NORMAL)
             key_findings.append(f"Volatility regime: {current_regime.value}")
 
         # ATR analysis
         if atr_output:
-            atr_percentile = atr_output.get("percentile", 50)
-            atr_trend = atr_output.get("trend", "STABLE")
+            atr_percentile = self._get(atr_output, "percentile", 50)
+            atr_trend = self._get(atr_output, "trend", "STABLE")
 
             if atr_percentile < 20:
                 key_findings.append(f"ATR extremely low ({atr_percentile:.0f}th percentile)")
@@ -91,14 +91,14 @@ class VolatilityRegimeAnalyst(SeniorAnalystBase):
 
         # Squeeze detection
         if squeeze_output:
-            squeeze_active = squeeze_output.get("squeeze_active", False)
-            squeeze_duration = squeeze_output.get("bars_in_squeeze", 0)
+            squeeze_active = self._get(squeeze_output, "squeeze_active", False)
+            squeeze_duration = self._get(squeeze_output, "bars_in_squeeze", 0)
 
             if squeeze_active:
                 key_findings.append(f"Squeeze active ({squeeze_duration} bars)")
                 # Squeeze doesn't indicate direction, just potential move
-            elif squeeze_output.get("recently_fired"):
-                direction = squeeze_output.get("fired_direction", "NEUTRAL")
+            elif self._get(squeeze_output, "recently_fired"):
+                direction = self._get(squeeze_output, "fired_direction", "NEUTRAL")
                 if direction == "BULLISH":
                     bullish_score += 2
                     key_findings.append("Squeeze fired bullish")
@@ -108,14 +108,14 @@ class VolatilityRegimeAnalyst(SeniorAnalystBase):
 
         # Volatility clustering
         if clustering_output:
-            expected_vol_change = clustering_output.get("expected_change", "STABLE")
+            expected_vol_change = self._get(clustering_output, "expected_change", "STABLE")
             if expected_vol_change == "INCREASING":
                 key_findings.append("Volatility expected to increase")
 
         # Volatility index
         if vol_index_output:
-            vix_level = vol_index_output.get("vix_level", 20)
-            vix_term_structure = vol_index_output.get("term_structure", "NORMAL")
+            vix_level = self._get(vol_index_output, "vix_level", 20)
+            vix_term_structure = self._get(vol_index_output, "term_structure", "NORMAL")
 
             if vix_level > 30:
                 key_findings.append(f"VIX elevated ({vix_level:.1f}) - fear high")
@@ -169,6 +169,6 @@ class VolatilityRegimeAnalyst(SeniorAnalystBase):
             timeframe_bias={},
             additional_data={
                 "regime": current_regime.value,
-                "squeeze_active": squeeze_output.get("squeeze_active", False) if squeeze_output else False,
+                "squeeze_active": self._get(squeeze_output, "squeeze_active", False) if squeeze_output else False,
             },
         )

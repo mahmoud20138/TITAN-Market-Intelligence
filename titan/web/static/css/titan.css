@@ -12,6 +12,7 @@
     --text-primary: #e6edf3;
     --text-secondary: #8b949e;
     --text-muted: #484f58;
+    --border-color: #30363d;
 
     --accent-green: #00c853;
     --accent-red: #ff1744;
@@ -170,6 +171,12 @@ body {
 .page-header h1 {
     font-size: 24px;
     font-weight: 600;
+}
+
+.page-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: var(--space-xs);
 }
 
 .page-actions {

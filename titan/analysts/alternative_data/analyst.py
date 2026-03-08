@@ -66,7 +66,7 @@ class AlternativeDataAnalyst(SeniorAnalystBase):
 
         # Credit card data
         if cc_output:
-            spending_change = cc_output.get("spending_change_yoy", 0)
+            spending_change = self._get(cc_output, "spending_change_yoy", 0)
             if spending_change > 5:
                 bullish_score += 1
                 key_findings.append(f"Consumer spending up {spending_change:.1f}% YoY")
@@ -76,7 +76,7 @@ class AlternativeDataAnalyst(SeniorAnalystBase):
 
         # Web traffic
         if web_output:
-            traffic_trend = web_output.get("traffic_trend", "STABLE")
+            traffic_trend = self._get(web_output, "traffic_trend", "STABLE")
             if traffic_trend == "GROWING":
                 bullish_score += 0.5
                 key_findings.append("Web traffic growing")
@@ -86,13 +86,13 @@ class AlternativeDataAnalyst(SeniorAnalystBase):
 
         # App analytics
         if app_output:
-            dau_trend = app_output.get("dau_trend", "STABLE")
+            dau_trend = self._get(app_output, "dau_trend", "STABLE")
             if dau_trend == "GROWING":
                 bullish_score += 0.5
 
         # Supply chain
         if supply_output:
-            disruption_level = supply_output.get("disruption_level", "LOW")
+            disruption_level = self._get(supply_output, "disruption_level", "LOW")
             if disruption_level == "HIGH":
                 bearish_score += 1
                 key_findings.append("Supply chain disruptions elevated")

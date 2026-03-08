@@ -81,8 +81,10 @@ class CentralBankTracker(SubAgentBase[CentralBankInput, CentralBankOutput]):
 
     def _analyze(self, input_data: CentralBankInput) -> CentralBankOutput:
         """Analyze central bank policy stances for currency pair."""
-        base = input_data.base_currency
-        quote = input_data.quote_currency
+        # Get base_currency from input - will fail if not SubAgentInput subclass
+        # Use getattr with default to handle custom input types
+        base = getattr(input_data, 'base_currency', 'USD')
+        quote = getattr(input_data, quote_currency, EUR)
 
         # Map currencies to central banks
         currency_to_cb = {

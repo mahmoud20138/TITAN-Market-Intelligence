@@ -257,17 +257,6 @@ async def list_recommendations(limit: int = 20, status: str = None) -> dict:
     return {"recommendations": recs, "total": len(recs)}
 
 
-@app.get("/api/v1/recommendations/{rec_id}")
-async def get_recommendation(rec_id: str) -> dict:
-    """Get specific recommendation by ID."""
-    cio = _cio_safe()
-    if cio and hasattr(cio, '_active_recommendations'):
-        rec = cio._active_recommendations.get(rec_id)
-        if rec:
-            return {"id": rec.id, "symbol": rec.symbol, "recommendation": rec.recommendaton}
-    return {"id": rec_id, "error": "Not found"}
-
-
 @app.get("/api/v1/recommendations/best")
 async def get_best_recommendations(limit: int = 5) -> dict:
     """Get highest conviction recommendations."""
@@ -298,6 +287,17 @@ async def get_recommendation_history(
 ) -> dict:
     """Get historical recommendations."""
     return {"recommendations": [], "total": 0}
+
+
+@app.get("/api/v1/recommendations/{rec_id}")
+async def get_recommendation(rec_id: str) -> dict:
+    """Get specific recommendation by ID."""
+    cio = _cio_safe()
+    if cio and hasattr(cio, '_active_recommendations'):
+        rec = cio._active_recommendations.get(rec_id)
+        if rec:
+            return {"id": rec.id, "symbol": rec.symbol, "recommendation": rec.recommendaton}
+    return {"id": rec_id, "error": "Not found"}
 
 
 @app.post("/api/v1/recommendations/{rec_id}/override")

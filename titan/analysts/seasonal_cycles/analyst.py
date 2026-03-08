@@ -62,8 +62,8 @@ class SeasonalCyclesAnalyst(SeniorAnalystBase):
 
         # Seasonality
         if season_output:
-            seasonal_bias = season_output.get("seasonal_bias", "NEUTRAL")
-            historical_win_rate = season_output.get("historical_win_rate", 0.5)
+            seasonal_bias = self._get(season_output, "seasonal_bias", "NEUTRAL")
+            historical_win_rate = self._get(season_output, "historical_win_rate", 0.5)
 
             if seasonal_bias == "BULLISH":
                 bullish_score += historical_win_rate
@@ -74,8 +74,8 @@ class SeasonalCyclesAnalyst(SeniorAnalystBase):
 
         # Cycles
         if cycle_output:
-            cycle_phase = cycle_output.get("current_phase", "NEUTRAL")
-            days_to_turn = cycle_output.get("days_to_turn", 0)
+            cycle_phase = self._get(cycle_output, "current_phase", "NEUTRAL")
+            days_to_turn = self._get(cycle_output, "days_to_turn", 0)
 
             if cycle_phase == "BOTTOM":
                 bullish_score += 1
@@ -86,8 +86,8 @@ class SeasonalCyclesAnalyst(SeniorAnalystBase):
 
         # Calendar patterns
         if calendar_output:
-            day_effect = calendar_output.get("day_of_week_effect", "NEUTRAL")
-            month_effect = calendar_output.get("month_effect", "NEUTRAL")
+            day_effect = self._get(calendar_output, "day_of_week_effect", "NEUTRAL")
+            month_effect = self._get(calendar_output, "month_effect", "NEUTRAL")
 
             if day_effect == "BULLISH":
                 bullish_score += 0.3

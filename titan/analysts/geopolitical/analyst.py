@@ -62,8 +62,8 @@ class GeopoliticalAnalyst(SeniorAnalystBase):
 
         # Geopolitical risk
         if geo_output:
-            risk_level = geo_output.get("risk_level", "LOW")
-            risk_score = geo_output.get("risk_score", 0)
+            risk_level = self._get(geo_output, "risk_level", "LOW")
+            risk_score = self._get(geo_output, "risk_score", 0)
 
             if risk_level == "HIGH" or risk_level == "CRITICAL":
                 bearish_score += 2
@@ -74,8 +74,8 @@ class GeopoliticalAnalyst(SeniorAnalystBase):
 
         # Trade wars
         if trade_output:
-            tension_level = trade_output.get("tension_level", "LOW")
-            affected_assets = trade_output.get("affected_assets", [])
+            tension_level = self._get(trade_output, "tension_level", "LOW")
+            affected_assets = self._get(trade_output, "affected_assets", [])
 
             if tension_level == "HIGH":
                 bearish_score += 1.5
@@ -85,14 +85,14 @@ class GeopoliticalAnalyst(SeniorAnalystBase):
 
         # Sanctions
         if sanctions_output:
-            new_sanctions = sanctions_output.get("new_sanctions_this_week", 0)
+            new_sanctions = self._get(sanctions_output, "new_sanctions_this_week", 0)
             if new_sanctions > 0:
                 bearish_score += 0.5 * new_sanctions
                 key_findings.append(f"{new_sanctions} new sanctions this week")
 
         # Elections
         if elections_output:
-            upcoming = elections_output.get("days_to_major_election", 365)
+            upcoming = self._get(elections_output, "days_to_major_election", 365)
             if upcoming < 30:
                 key_findings.append(f"Major election in {upcoming} days")
                 bearish_score += 0.5

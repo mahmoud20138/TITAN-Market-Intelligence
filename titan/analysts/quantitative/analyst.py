@@ -97,13 +97,16 @@ class QuantitativeAnalyst(SeniorAnalystBase):
         regime_confidence = 0.5
 
         if regime_output:
-            current_regime = regime_output.get("regime", Regime.MEAN_REVERTING)
-            regime_confidence = regime_output.get("confidence", 0.5)
+            current_regime = self._get(regime_output, "regime", Regime.MEAN_REVERTING)
+            regime_confidence = self._get(regime_output, "confidence", 0.5)
 
         # Collect ML predictions
-        lstm_pred = sub_outputs.get("lstm_predictor", {}).get("direction")
-        xgb_pred = sub_outputs.get("xgboost_classifier", {}).get("direction")
-        tft_pred = sub_outputs.get("transformer_predictor", {}).get("direction")
+        lstm_raw = sub_outputs.get("lstm_predictor")
+        xgb_raw = sub_outputs.get("xgboost_classifier")
+        tft_raw = sub_outputs.get("transformer_predictor")
+        lstm_pred = self._get(lstm_raw, "direction") if lstm_raw is not None else None
+        xgb_pred = self._get(xgb_raw, "direction") if xgb_raw is not None else None
+        tft_pred = self._get(tft_raw, "direction") if tft_raw is not None else None
 
         # Count ML agreements
         ml_predictions = [p for p in [lstm_pred, xgb_pred, tft_pred] if p is not None]
@@ -154,7 +157,7 @@ class QuantitativeAnalyst(SeniorAnalystBase):
 
         elif current_regime == Regime.MEAN_REVERTING:
             # Check for z-score extremes
-            z_score = statistical_output.get("z_score", 0) if statistical_output else 0
+            z_score = self._get(statistical_output, "z_score", 0) if statistical_output else 0
 
             if z_score > 2.0:
                 verdict = Verdict.LEAN_BEARISH
@@ -171,7 +174,7 @@ class QuantitativeAnalyst(SeniorAnalystBase):
 
         elif current_regime == Regime.HIGH_VOLATILITY:
             # Prefer volatility-based signals
-            squeeze_firing = modern_output.get("squeeze_firing", False) if modern_output else False
+            squeeze_firing = self._get(modern_output, "squeeze_firing", False) if modern_output else False
 
             if squeeze_firing:
                 verdict = Verdict.NEUTRAL
@@ -203,9 +206,9 @@ class QuantitativeAnalyst(SeniorAnalystBase):
                 "regime_detector": "OK" if regime_output else "SKIPPED",
                 "statistical_signals": "OK" if statistical_output else "SKIPPED",
                 "modern_indicators": "OK" if modern_output else "SKIPPED",
-                "lstm_predictor": "OK" if ml_predictions[0] else "MODEL_ERROR",
-                "xgboost_classifier": "OK" if ml_predictions[1] else "MODEL_ERROR",
-                "transformer_predictor": "OK" if ml_predictions[2] else "MODEL_ERROR",
+                "lstm_predictor": "OK" if lstm_pred else "MODEL_ERROR",
+                "xgboost_classifier": "OK" if xgb_pred else "MODEL_ERROR",
+                "transformer_predictor": "OK" if tft_pred else "MODEL_ERROR",
                 "pattern_cnn": "OK" if sub_outputs.get("pattern_cnn") else "MODEL_ERROR",
                 "anomaly_detector": "OK" if sub_outputs.get("anomaly_detector") else "MODEL_ERROR",
             },

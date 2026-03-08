@@ -132,20 +132,22 @@ class MarketStructureAnalyst(SeniorAnalystBase):
                 key_findings.append(f"Bearish FVG at {fvg_output.nearest_unfilled_bearish['high']}")
 
         # Liquidity sweep
-        if liq_output and liq_output.sweep_status:
-            if "BULLISH" in liq_output.sweep_status:
+        sweep_status = self._get(liq_output, "sweep_status", "")
+        if liq_output and sweep_status:
+            if "BULLISH" in sweep_status:
                 bullish_score += 1
                 confluence_count += 1
-                key_findings.append(f"Liquidity sweep bullish: {liq_output.sweep_status}")
+                key_findings.append(f"Liquidity sweep bullish: {sweep_status}")
 
-            if "BEARISH" in liq_output.sweep_status:
+            if "BEARISH" in sweep_status:
                 bearish_score += 1
                 confluence_count += 1
-                key_findings.append(f"Liquidity sweep bearish: {liq_output.sweep_status}")
+                key_findings.append(f"Liquidity sweep bearish: {sweep_status}")
 
         # Structure signal
         if struct_output:
-            structure = struct_output.get("structure_per_tf", {}).get("H1", "NEUTRAL")
+            struct_per_tf = self._get(struct_output, "structure_per_tf", {}) or {}
+            structure = struct_per_tf.get("H1", "NEUTRAL") if isinstance(struct_per_tf, dict) else "NEUTRAL"
             if structure == "BULLISH":
                 bullish_score += 2
                 confluence_count += 1
@@ -158,23 +160,25 @@ class MarketStructureAnalyst(SeniorAnalystBase):
 
         # Premium/Discount
         if pd_output:
-            zone = pd_output.get("current_zone", "NEUTRAL")
+            zone = self._get(pd_output, "current_zone", "NEUTRAL")
+            range_pct = self._get(pd_output, "range_position_pct", 50)
             if zone == "DISCOUNT":
                 bullish_score += 1
-                key_findings.append(f"Price in discount zone: {pd_output['range_position_pct']}%")
+                key_findings.append(f"Price in discount zone: {range_pct}%")
 
             elif zone == "PREMIUM":
                 bearish_score += 1
-                key_findings.append(f"Price in premium zone: {pd_output['range_position_pct']}%")
+                key_findings.append(f"Price in premium zone: {range_pct}%")
 
         # Wyckoff
-        if wyckoff_output and wyckoff_output.phase_event:
-            if "SPRING" in wyckoff_output.phase_event:
+        phase_event = self._get(wyckoff_output, "phase_event", "")
+        if wyckoff_output and phase_event:
+            if "SPRING" in phase_event:
                 bullish_score += 2
                 confluence_count += 1
                 key_findings.append("Wyckoff Spring detected (Phase C)")
 
-            elif "UTAD" in wyckoff_output.phase_event:
+            elif "UTAD" in phase_event:
                 bearish_score += 2
                 confluence_count += 1
                 key_findings.append("Wyckoff UTAD detected (Phase C)")

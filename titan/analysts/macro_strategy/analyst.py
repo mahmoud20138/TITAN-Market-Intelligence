@@ -94,8 +94,8 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
 
         # Central Bank stance
         if cb_output:
-            stance = cb_output.get("overall_stance", "NEUTRAL")
-            divergence = cb_output.get("policy_divergence", 0)
+            stance = self._get(cb_output, "overall_stance", "NEUTRAL")
+            divergence = self._get(cb_output, "policy_divergence", 0)
 
             if stance == "HAWKISH":
                 bullish_score += 2
@@ -106,13 +106,13 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
                 confluence_count += 1
                 key_findings.append(f"Central banks dovish (divergence: {divergence:.1f})")
 
-            if cb_output.get("upcoming_decision_risk"):
-                key_findings.append(f"Upcoming rate decision in {cb_output.get('days_to_decision', '?')} days")
+            if self._get(cb_output, "upcoming_decision_risk"):
+                key_findings.append(f"Upcoming rate decision in {self._get(cb_output, 'days_to_decision', '?')} days")
 
         # Interest rate differential
         if rates_output:
-            differential = rates_output.get("rate_differential", 0)
-            trend = rates_output.get("differential_trend", "STABLE")
+            differential = self._get(rates_output, "rate_differential", 0)
+            trend = self._get(rates_output, "differential_trend", "STABLE")
 
             if differential > 0.5 and trend == "WIDENING":
                 bullish_score += 1.5
@@ -125,8 +125,8 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
 
         # Inflation
         if inflation_output:
-            inflation_trend = inflation_output.get("trend", "STABLE")
-            surprise = inflation_output.get("surprise_index", 0)
+            inflation_trend = self._get(inflation_output, "trend", "STABLE")
+            surprise = self._get(inflation_output, "surprise_index", 0)
 
             if inflation_trend == "RISING":
                 # Rising inflation = potential rate hikes = bullish for currency
@@ -138,8 +138,8 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
 
         # GDP growth
         if gdp_output:
-            growth_momentum = gdp_output.get("momentum", "NEUTRAL")
-            surprise = gdp_output.get("surprise_index", 0)
+            growth_momentum = self._get(gdp_output, "momentum", "NEUTRAL")
+            surprise = self._get(gdp_output, "surprise_index", 0)
 
             if growth_momentum == "ACCELERATING":
                 bullish_score += 1
@@ -152,8 +152,8 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
 
         # Employment
         if employment_output:
-            labor_strength = employment_output.get("labor_strength", "NEUTRAL")
-            nfp_trend = employment_output.get("nfp_trend", "STABLE")
+            labor_strength = self._get(employment_output, "labor_strength", "NEUTRAL")
+            nfp_trend = self._get(employment_output, "nfp_trend", "STABLE")
 
             if labor_strength == "STRONG":
                 bullish_score += 0.5
@@ -164,8 +164,8 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
 
         # Event risk from calendar
         if calendar_output:
-            event_risk = calendar_output.get("event_risk_level", "LOW")
-            high_impact_events = calendar_output.get("high_impact_count", 0)
+            event_risk = self._get(calendar_output, "event_risk_level", "LOW")
+            high_impact_events = self._get(calendar_output, "high_impact_count", 0)
 
             if event_risk == "HIGH":
                 key_findings.append(f"HIGH event risk: {high_impact_events} high-impact events")
@@ -214,7 +214,7 @@ class MacroStrategyAnalyst(SeniorAnalystBase):
                 "confluence_count": confluence_count,
                 "bullish_score": bullish_score,
                 "bearish_score": bearish_score,
-                "macro_regime": cb_output.get("overall_stance", "NEUTRAL") if cb_output else "NEUTRAL",
+                "macro_regime": self._get(cb_output, "overall_stance", "NEUTRAL") if cb_output else "NEUTRAL",
             },
         )
 

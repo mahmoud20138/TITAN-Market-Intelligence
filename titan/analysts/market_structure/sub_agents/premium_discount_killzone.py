@@ -136,10 +136,8 @@ class PremiumDiscountAnalyzer(SubAgentBase[PremiumDiscountInput, PremiumDiscount
         hours = (timestamps / (1000 * 3600)) % 24
 
         # Asian session bias (premium)
-        asian_candles = np.where(
-            (hours >= 0) & (hours < 8),
-            hours,
-        )[0] if len(hours) > 0 else np.array([])
+        asian_mask = (hours >= 0) & (hours < 8)
+        asian_candles = np.where(asian_mask)[0] if len(hours) > 0 else np.array([])
 
         # Killzone bias (Asian/Killzone)
         if asian_candles is not None and len(asian_candles) > 0:

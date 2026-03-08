@@ -94,6 +94,20 @@ class SubAgentInput(BaseModel):
     market_data: Optional["MarketData"] = None
     context: Optional["MarketContext"] = None
 
+    @property
+    def candles_by_tf(self) -> dict:
+        """Convenience accessor delegating to market_data."""
+        if self.market_data is None:
+            return {}
+        return self.market_data.candles_by_tf or {}
+
+    @property
+    def current_price(self) -> float:
+        """Convenience accessor delegating to market_data."""
+        if self.market_data is None:
+            return 0.0
+        return self.market_data.current_price or 0.0
+
 
 class OBDetectorInput(BaseModel):
     """Input for Order Block Detector."""

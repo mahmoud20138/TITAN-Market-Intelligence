@@ -92,31 +92,31 @@ class SentimentFlowAnalyst(SeniorAnalystBase):
 
         # COT analysis (commercial positioning is contrarian)
         if cot_output:
-            commercial_net = cot_output.get("commercial_net", 0)
-            speculative_net = cot_output.get("speculative_net", 0)
+            commercial_net = self._get(cot_output, "commercial_net", 0)
+            speculative_net = self._get(cot_output, "speculative_net", 0)
 
             # Commercial extreme positioning (contrarian)
-            if cot_output.get("commercial_extreme") == "SHORT":
+            if self._get(cot_output, "commercial_extreme") == "SHORT":
                 bullish_score += 2
                 contrarian_signals += 1
                 key_findings.append("Commercial extreme short (contrarian bullish)")
-            elif cot_output.get("commercial_extreme") == "LONG":
+            elif self._get(cot_output, "commercial_extreme") == "LONG":
                 bearish_score += 2
                 contrarian_signals += 1
                 key_findings.append("Commercial extreme long (contrarian bearish)")
 
             # Speculative crowding
-            if cot_output.get("speculative_crowding") == "EXTREME_LONG":
+            if self._get(cot_output, "speculative_crowding") == "EXTREME_LONG":
                 bearish_score += 1
                 key_findings.append("Speculative crowding long (bearish)")
-            elif cot_output.get("speculative_crowding") == "EXTREME_SHORT":
+            elif self._get(cot_output, "speculative_crowding") == "EXTREME_SHORT":
                 bullish_score += 1
                 key_findings.append("Speculative crowding short (bullish)")
 
         # Retail sentiment (contrarian)
         if retail_output:
-            retail_long_pct = retail_output.get("long_percentage", 50)
-            retail_sentiment = retail_output.get("sentiment", "NEUTRAL")
+            retail_long_pct = self._get(retail_output, "long_percentage", 50)
+            retail_sentiment = self._get(retail_output, "sentiment", "NEUTRAL")
 
             if retail_long_pct > 75:
                 bearish_score += 2
@@ -129,8 +129,8 @@ class SentimentFlowAnalyst(SeniorAnalystBase):
 
         # News sentiment
         if news_output:
-            news_tone = news_output.get("overall_tone", "NEUTRAL")
-            news_impact = news_output.get("impact_score", 0)
+            news_tone = self._get(news_output, "overall_tone", "NEUTRAL")
+            news_impact = self._get(news_output, "impact_score", 0)
 
             if news_tone == "EUPHORIC":
                 bearish_score += 1
@@ -141,8 +141,8 @@ class SentimentFlowAnalyst(SeniorAnalystBase):
 
         # Social sentiment
         if social_output:
-            social_score = social_output.get("sentiment_score", 0)
-            viral_bullish = social_output.get("viral_bullish_posts", 0)
+            social_score = self._get(social_output, "sentiment_score", 0)
+            viral_bullish = self._get(social_output, "viral_bullish_posts", 0)
 
             if social_score > 0.7:
                 bearish_score += 0.5
@@ -153,8 +153,8 @@ class SentimentFlowAnalyst(SeniorAnalystBase):
 
         # Positioning analysis
         if positioning_output:
-            positioning = positioning_output.get("overall_positioning", "NEUTRAL")
-            positioning_score = positioning_output.get("positioning_score", 0)
+            positioning = self._get(positioning_output, "overall_positioning", "NEUTRAL")
+            positioning_score = self._get(positioning_output, "positioning_score", 0)
 
             if positioning == "EXTREME_LONG":
                 bearish_score += 1.5
@@ -165,8 +165,8 @@ class SentimentFlowAnalyst(SeniorAnalystBase):
 
         # Flow analysis
         if flow_output:
-            smart_money_flow = flow_output.get("smart_money_flow", "NEUTRAL")
-            dumb_money_flow = flow_output.get("retail_flow", "NEUTRAL")
+            smart_money_flow = self._get(flow_output, "smart_money_flow", "NEUTRAL")
+            dumb_money_flow = self._get(flow_output, "retail_flow", "NEUTRAL")
 
             if smart_money_flow == "BUYING":
                 bullish_score += 1

@@ -6,6 +6,7 @@ Tests for all senior analysts and sub-agents.
 import pytest
 import numpy as np
 from datetime import datetime
+from types import SimpleNamespace
 
 from models import Verdict, AnalystReport
 from models.sub_agent_output import OBDetectorInput, OBDetectorOutput
@@ -31,23 +32,24 @@ class TestMarketStructureAnalyst:
 
     def test_synthesize_bullish(self, analyst):
         """Test synthesize with bullish signals."""
+        ob_ns = SimpleNamespace(price_high=1.0950, price_low=1.0940)
         sub_outputs = {
-            "order_block_detector": type('obj', (object,), {
-                "bullish_obs": [type('obj', (object,), {"price_high": 1.0950, "price_low": 1.0940})()],
-                "bearish_obs": [],
-                "nearest_bullish": type('obj', (object,), {"price_high": 1.0950, "price_low": 1.0940})(),
-                "nearest_bearish": None,
-            })(),
-            "fvg_detector": type('obj', (object,), {
-                "open_bullish_fvgs": [type('obj', (object,), ())()],
-                "open_bearish_fvgs": [],
-                "nearest_unfilled_bullish": {"low": 1.0960},
-                "nearest_unfilled_bearish": None,
-            })(),
-            "liquidity_mapper": {"sweep_status": "BULLISH_SWEEP"},
+            "order_block_detector": SimpleNamespace(
+                bullish_obs=[ob_ns],
+                bearish_obs=[],
+                nearest_bullish=ob_ns,
+                nearest_bearish=None,
+            ),
+            "fvg_detector": SimpleNamespace(
+                open_bullish_fvgs=[SimpleNamespace(price_high=1.0960, price_low=1.0950)],
+                open_bearish_fvgs=[],
+                nearest_unfilled_bullish={"low": 1.0960},
+                nearest_unfilled_bearish=None,
+            ),
+            "liquidity_mapper": SimpleNamespace(sweep_status="BULLISH_SWEEP"),
             "structure_mapper": {"structure_per_tf": {"H1": "BULLISH"}},
             "premium_discount": {"current_zone": "DISCOUNT", "range_position_pct": 25},
-            "wyckoff_detector": {"phase_event": "SPRING"},
+            "wyckoff_detector": SimpleNamespace(phase_event="SPRING"),
         }
 
         report = analyst._synthesize(sub_outputs)
@@ -58,23 +60,24 @@ class TestMarketStructureAnalyst:
 
     def test_synthesize_bearish(self, analyst):
         """Test synthesize with bearish signals."""
+        ob_ns = SimpleNamespace(price_high=1.1050, price_low=1.1040)
         sub_outputs = {
-            "order_block_detector": type('obj', (object,), {
-                "bullish_obs": [],
-                "bearish_obs": [type('obj', (object,), {"price_high": 1.1050, "price_low": 1.1040})()],
-                "nearest_bullish": None,
-                "nearest_bearish": type('obj', (object,), {"price_high": 1.1050, "price_low": 1.1040})(),
-            })(),
-            "fvg_detector": type('obj', (object,), {
-                "open_bullish_fvgs": [],
-                "open_bearish_fvgs": [type('obj', (object,), ())()],
-                "nearest_unfilled_bullish": None,
-                "nearest_unfilled_bearish": {"high": 1.1040},
-            })(),
-            "liquidity_mapper": {"sweep_status": "BEARISH_SWEEP"},
+            "order_block_detector": SimpleNamespace(
+                bullish_obs=[],
+                bearish_obs=[ob_ns],
+                nearest_bullish=None,
+                nearest_bearish=ob_ns,
+            ),
+            "fvg_detector": SimpleNamespace(
+                open_bullish_fvgs=[],
+                open_bearish_fvgs=[SimpleNamespace(price_high=1.1060, price_low=1.1040)],
+                nearest_unfilled_bullish=None,
+                nearest_unfilled_bearish={"high": 1.1040},
+            ),
+            "liquidity_mapper": SimpleNamespace(sweep_status="BEARISH_SWEEP"),
             "structure_mapper": {"structure_per_tf": {"H1": "BEARISH"}},
             "premium_discount": {"current_zone": "PREMIUM", "range_position_pct": 85},
-            "wyckoff_detector": {"phase_event": "UTAD"},
+            "wyckoff_detector": SimpleNamespace(phase_event="UTAD"),
         }
 
         report = analyst._synthesize(sub_outputs)

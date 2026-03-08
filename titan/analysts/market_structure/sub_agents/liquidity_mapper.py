@@ -189,8 +189,8 @@ class LiquidityMapper(SubAgentBase[LiquidityMapperInput, LiquidityMapperOutput])
             next_target = None
 
         return LiquidityMapperOutput(
-            bsl_levels=bsl_levels,
-            ssl_levels=ssl_levels,
+            bsl_levels=[lv.price for lv in bsl_levels],
+            ssl_levels=[lv.price for lv in ssl_levels],
             equal_highs=[candles["high"][i] for candles in input_data.candles_by_tf.values() for i in range(len(candles["high"]))],
             equal_lows=[candles["low"][i] for candles in input_data.candles_by_tf.values() for i in range(len(candles["low"]))],
             recent_sweeps=recent_sweeps,

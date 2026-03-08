@@ -147,6 +147,15 @@ class SeniorAnalystBase(ABC):
         self._analyst_name = self.analyst_name
         self.logger = logging.getLogger(f"analyst.{self._analyst_id}")
 
+    @staticmethod
+    def _get(obj, key: str, default=None):
+        """Universal field getter — works on dicts, SimpleNamespace, and Pydantic models."""
+        if obj is None:
+            return default
+        if isinstance(obj, dict):
+            return obj.get(key, default)
+        return getattr(obj, key, default)
+
     @property
     @abstractmethod
     def analyst_id(self) -> str:
@@ -189,32 +198,44 @@ class SeniorAnalystBase(ABC):
 
         sub_agents = self._get_sub_agents()
 
+        def _short_name(agent_id: str) -> str:
+            """Extract short name from agent_id.
+            e.g. '1.1_order_block_detector' -> 'order_block_detector'
+            """
+            import re
+            # Strip leading number prefix like "1.1_", "2.3_", "10.4_"
+            return re.sub(r'^\d+\.\d+_', '', agent_id)
+
         # Prepare inputs for each sub-agent
         tasks = {}
+        agent_id_map = {}  # short_name -> full agent_id
         for agent in sub_agents:
+            short = _short_name(agent.agent_id)
             input_data = self._prepare_input(agent, symbol, market_data, context)
-            tasks[agent.agent_id] = asyncio.to_thread(agent.analyze, input_data)
+            tasks[short] = asyncio.to_thread(agent.analyze, input_data)
+            agent_id_map[short] = agent.agent_id
 
         # Run all sub-agents concurrently
         results = {}
         agent_health = {}
 
-        for agent_id, task in tasks.items():
+        for short_name, task in tasks.items():
+            full_id = agent_id_map[short_name]
             try:
                 result = await asyncio.wait_for(task, timeout=10.0)
-                results[agent_id] = result
-                agent_health[agent_id] = "OK" if result else "FAILED"
+                results[short_name] = result
+                agent_health[short_name] = "OK" if result else "FAILED"
             except asyncio.TimeoutError:
-                results[agent_id] = None
-                agent_health[agent_id] = "TIMEOUT"
+                results[short_name] = None
+                agent_health[short_name] = "TIMEOUT"
                 self.logger.warning(
-                    f"Sub-agent {agent_id} timed out after 10s"
+                    f"Sub-agent {full_id} timed out after 10s"
                 )
             except Exception as e:
-                results[agent_id] = None
-                agent_health[agent_id] = "ERROR"
+                results[short_name] = None
+                agent_health[short_name] = "ERROR"
                 self.logger.error(
-                    f"Sub-agent {agent_id} error: {e}",
+                    f"Sub-agent {full_id} error: {e}",
                     exc_info=True
                 )
 
@@ -254,6 +275,7 @@ class SeniorAnalystBase(ABC):
         from models.market_data import MarketData
         from models.market_context import MarketContext
         from datetime import datetime, timezone
+        import inspect
 
         # Provide default market data if none available (simulated mode)
         if market_data is None:
@@ -269,8 +291,48 @@ class SeniorAnalystBase(ABC):
                 timestamp_utc=datetime.now(timezone.utc).isoformat(),
             )
 
-        return SubAgentInput(
-            symbol=symbol,
-            market_data=market_data,
-            context=context,
-        )
+        # Build base SubAgentInput
+        base_input_dict = {
+            "symbol": symbol,
+            "market_data": market_data,
+            "context": context,
+        }
+
+        # Merge additional fields from agent's custom Input type if defined
+        sig = inspect.signature(agent._analyze)
+        if len(sig.parameters) > 1:
+            # Sub-agent has custom input type with additional fields
+            input_cls = sig.parameters[1].annotation
+            # Build input with fields from custom input type
+            # First check if this is a SubAgentInput subclass (has base fields)
+            # If not, we need to add the base fields from market_data/context
+            custom_input = input_cls(
+                symbol=symbol,
+                market_data=market_data,
+                context=context,
+            )
+            # Get custom fields directly from the input class's model schema
+            # Pydantic v2 uses __fields__ which contains all model field definitions
+            base_fields = {"symbol", "market_data", "context"}
+            is_subagent_input = hasattr(input_cls, '__bases__') and SubAgentInput in input_cls.__bases__
+
+            if is_subagent_input:
+                # It inherits SubAgentInput - get custom fields from __fields__
+                if hasattr(input_cls, '__fields__'):
+                    custom_input_dict = {k: getattr(custom_input, k) for k in input_cls.__fields__
+                                                 if k not in base_fields}
+                else:
+                    # Fallback: get custom fields from model_dump and filter
+                    custom_input_dict = {k: v for k, v in custom_input.model_dump().items() if k not in base_fields}
+            else:
+                # Custom input extends BaseModel directly (e.g., CentralBankInput)
+                # It needs the base fields - add them from market_data/context
+                custom_input_dict = {"symbol": symbol, "market_data": market_data, "context": context}
+                if hasattr(input_cls, '__fields__'):
+                    for field in input_cls.__fields__:
+                        if hasattr(custom_input, field):
+                            custom_input_dict[field] = getattr(custom_input, field)
+            # Add custom fields to base input dict
+            base_input_dict.update(custom_input_dict)
+
+        return SubAgentInput(**base_input_dict)

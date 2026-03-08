@@ -72,8 +72,8 @@ class SectorRotationAnalyst(SeniorAnalystBase):
 
         # Sector performance
         if sector_output:
-            leading_sectors = sector_output.get("leading_sectors", [])
-            lagging_sectors = sector_output.get("lagging_sectors", [])
+            leading_sectors = self._get(sector_output, "leading_sectors", [])
+            lagging_sectors = self._get(sector_output, "lagging_sectors", [])
 
             # Risk-on sectors leading = bullish
             risk_on = ["Technology", "Consumer Discretionary", "Financials"]
@@ -89,8 +89,8 @@ class SectorRotationAnalyst(SeniorAnalystBase):
 
         # Rotation signals
         if rotation_output:
-            rotation_direction = rotation_output.get("direction", "NEUTRAL")
-            rotation_strength = rotation_output.get("strength", 0)
+            rotation_direction = self._get(rotation_output, "direction", "NEUTRAL")
+            rotation_strength = self._get(rotation_output, "strength", 0)
 
             if rotation_direction == "RISK_ON":
                 bullish_score += 1.5 * rotation_strength
@@ -101,7 +101,7 @@ class SectorRotationAnalyst(SeniorAnalystBase):
 
         # Style rotation
         if style_output:
-            growth_vs_value = style_output.get("growth_vs_value", "NEUTRAL")
+            growth_vs_value = self._get(style_output, "growth_vs_value", "NEUTRAL")
             if growth_vs_value == "GROWTH_LEADING":
                 bullish_score += 0.5
                 key_findings.append("Growth outperforming Value")

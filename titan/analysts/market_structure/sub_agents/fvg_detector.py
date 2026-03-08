@@ -168,5 +168,6 @@ class FVGDetector(SubAgentBase[FVGDetectorInput, FVGDetectorOutput]):
                 "price_high": nearest_bearish.price_high,
                 "price_low": nearest_bearish.price_low,
             } if nearest_bearish else None,
+            fvg_ob_confluences=[],
             total_open_imbalance=imbalance,
         )
