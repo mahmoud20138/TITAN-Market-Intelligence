@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://img.shields.io/badge/TITAN-Market%20Intelligence-blue?style=for-the-badge&logo=chart-line&logoColor=white" alt="TITAN Market Intelligence">
-</p>
-
 <h1 align="center">TITAN Market Intelligence</h1>
 
 <p align="center">
@@ -10,19 +6,24 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/FastAPI-0.104+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/MetaTrader5-5.0+-E44332?style=flat-square&logo=meta&logoColor=white" alt="MT5">
-  <img src="https://img.shields.io/badge/WebSocket-Live-FF6C37?style=flat-square&logo=websocket&logoColor=white" alt="WebSocket">
-  <img src="https://img.shields.io/badge/XGBoost-2.0+-1F77B4?style=flat-square" alt="XGBoost">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
-  <img src="https://img.shields.io/badge/Status-Production-brightgreen?style=flat-square" alt="Status">
+  <a href="https://github.com/mahmoud20138/TITAN-Market-Intelligence/stargazers"><img src="https://img.shields.io/github/stars/mahmoud20138/TITAN-Market-Intelligence?style=for-the-badge&logo=github&color=gold" alt="Stars"></a>
+  <a href="https://github.com/mahmoud20138/TITAN-Market-Intelligence/forks"><img src="https://img.shields.io/github/forks/mahmoud20138/TITAN-Market-Intelligence?style=for-the-badge&logo=github&color=blue" alt="Forks"></a>
+  <a href="https://github.com/mahmoud20138/TITAN-Market-Intelligence/issues"><img src="https://img.shields.io/github/issues/mahmoud20138/TITAN-Market-Intelligence?style=for-the-badge&color=red" alt="Issues"></a>
+  <a href="https://github.com/mahmoud20138/TITAN-Market-Intelligence/pulls"><img src="https://img.shields.io/github/issues-pr/mahmoud20138/TITAN-Market-Intelligence?style=for-the-badge&color=green" alt="PRs"></a>
+  <img src="https://img.shields.io/github/last-commit/mahmoud20138/TITAN-Market-Intelligence?style=for-the-badge&color=brightgreen" alt="Last Commit">
+  <img src="https://img.shields.io/github/repo-size/mahmoud20138/TITAN-Market-Intelligence?style=for-the-badge&color=orange" alt="Repo Size">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/stars/mahmoud20138/TITAN-Market-Intelligence?style=social" alt="Stars">
-  <img src="https://img.shields.io/github/forks/mahmoud20138/TITAN-Market-Intelligence?style=social" alt="Forks">
-  <img src="https://img.shields.io/github/watchers/mahmoud20138/TITAN-Market-Intelligence?style=social" alt="Watchers">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-0.104+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/MetaTrader5-5.0+-E44332?style=flat-square&logoColor=white" alt="MT5">
+  <img src="https://img.shields.io/badge/WebSocket-Live-FF6C37?style=flat-square&logoColor=white" alt="WebSocket">
+  <img src="https://img.shields.io/badge/XGBoost-2.0+-1F77B4?style=flat-square" alt="XGBoost">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/Status-Production-brightgreen?style=flat-square" alt="Status">
+  <img src="https://img.shields.io/badge/PRs-Welcome-blueviolet?style=flat-square" alt="PRs Welcome">
+  <img src="https://img.shields.io/badge/Made%20with-%E2%9D%A4-red?style=flat-square" alt="Made with Love">
 </p>
 
 ---
@@ -37,28 +38,29 @@ TITAN Market Intelligence is a production-grade, multi-agent AI system designed 
 
 ## Table of Contents
 
-- [What is TITAN?](#-what-is-titan)
-- [Key Features](#-key-features)
-- [System Architecture](#-system-architecture)
-- [The 10 Senior Analysts & 55 Sub-Agents](#-the-10-senior-analysts--55-sub-agents)
-- [Consensus Engine (CIO)](#-consensus-engine-cio)
-- [ML / AI Models](#-ml--ai-models)
-- [Supported Instruments (25+)](#-supported-instruments-25)
-- [Data Sources & APIs](#-data-sources--apis)
-- [FastAPI Dashboard & REST API](#-fastapi-dashboard--rest-api)
-- [LLM Integration (4 Providers)](#-llm-integration-4-providers)
-- [Scan Scheduler](#-scan-scheduler)
-- [Alert System](#-alert-system)
-- [Data Pipeline](#-data-pipeline)
-- [Cache System](#-cache-system)
-- [Results & Output Example](#-results--output-example)
-- [Project Structure (138 Modules)](#-project-structure-138-modules)
-- [Installation](#-installation)
-- [Configuration](#-configuration)
-- [Usage](#-usage)
-- [Tech Stack](#-tech-stack)
-- [Contributing](#-contributing)
-- [License](#-license)
+- [What is TITAN?](#what-is-titan)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [The 10 Senior Analysts & 55 Sub-Agents](#the-10-senior-analysts--55-sub-agents)
+- [Consensus Engine (CIO)](#consensus-engine-cio)
+- [ML / AI Models](#ml--ai-models)
+- [Supported Instruments (25+)](#supported-instruments-25)
+- [Data Sources & APIs](#data-sources--apis)
+- [FastAPI Dashboard & REST API](#fastapi-dashboard--rest-api)
+- [LLM Integration (4 Providers)](#llm-integration-4-providers)
+- [Scan Scheduler](#scan-scheduler)
+- [Alert System](#alert-system)
+- [Data Pipeline](#data-pipeline)
+- [Results & Output Example](#results--output-example)
+- [Project Structure (138 Modules)](#project-structure-138-modules)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [Tech Stack](#tech-stack)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -1183,15 +1185,79 @@ curl -X POST http://localhost:8000/api/v1/config/llm/test/openai
 
 ---
 
+## Roadmap
+
+- [x] 10 Senior Analysts with 55 Sub-Agents
+- [x] CIO Consensus Engine with weighted fusion
+- [x] 9 ML Models (LSTM, Transformer, CNN, XGBoost, HMM, GARCH, Kalman, Autoencoder, Hurst)
+- [x] FastAPI Dashboard with 6 pages and 30+ REST endpoints
+- [x] WebSocket real-time streaming
+- [x] 4 LLM Providers (Ollama, OpenAI, Anthropic, ZAI)
+- [x] Multi-channel alerts (Telegram, Email, Discord, Slack)
+- [x] MetaTrader 5 integration with thread-safe bridge
+- [x] 3-layer cache (Memory + Redis + PostgreSQL)
+- [x] Graceful degradation and error resilience
+- [ ] Web UI dashboard with interactive charts (Chart.js / D3.js)
+- [ ] Backtesting engine with historical performance validation
+- [ ] Auto-trading execution via MT5
+- [ ] Portfolio risk management module
+- [ ] Docker / Docker Compose deployment
+- [ ] Mobile-responsive dashboard (PWA)
+- [ ] Multi-language narrative support
+- [ ] Plugin system for custom analysts/sub-agents
+- [ ] Real-time correlation heatmap visualization
+- [ ] Performance benchmarking suite
+
+---
+
 ## Contributing
 
-Contributions are welcome! Please follow these steps:
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+### Quick Start
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
+
+### Contribution Ideas
+
+| Area | Ideas |
+|------|-------|
+| New Analysts | Add new analyst types (e.g., Options Flow, Earnings, Technical Patterns) |
+| ML Models | Add new sub-agents with different ML architectures |
+| Data Sources | Integrate new APIs (Bloomberg, Refinitiv, CoinGecko) |
+| Dashboard | Improve HTML/CSS, add Chart.js visualizations |
+| Alerts | Add new notification channels (WhatsApp, SMS) |
+| Testing | Expand test coverage, add integration tests |
+| Docs | Improve documentation, add tutorials, API examples |
+
+### Development Setup
+
+```bash
+# Clone your fork
+git clone https://github.com/YOUR_USERNAME/TITAN-Market-Intelligence.git
+cd TITAN-Market-Intelligence
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate   # Windows
+
+# Install dependencies
+cd titan
+pip install -r requirements.txt
+
+# Run tests
+pytest tests/ -v
+
+# Start development server
+python -m titan.web.app
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ---
 
@@ -1201,8 +1267,43 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ---
 
+## Acknowledgements
+
+| Resource | Description |
+|----------|-------------|
+| [FastAPI](https://fastapi.tiangolo.com/) | Modern, fast web framework for building APIs |
+| [MetaTrader5](https://www.metaquotes.net/en/metatrader5) | Professional trading platform and data source |
+| [scikit-learn](https://scikit-learn.org/) | Machine learning library for predictive analytics |
+| [XGBoost](https://xgboost.readthedocs.io/) | Optimized distributed gradient boosting library |
+| [Ollama](https://ollama.ai/) | Run LLMs locally for AI narrative generation |
+| [python-telegram-bot](https://python-telegram-bot.org/) | Telegram Bot API wrapper |
+| [structlog](https://www.structlog.org/) | Structured logging for production systems |
+
+---
+
+## Connect
+
+<p align="center">
+  <a href="https://github.com/mahmoud20138"><img src="https://img.shields.io/badge/GitHub-mahmoud20138-181717?style=for-the-badge&logo=github" alt="GitHub"></a>
+</p>
+
 <p align="center">
   <strong>Built with passion by <a href="https://github.com/mahmoud20138">Mahmoud</a></strong><br>
-  <sub>If you find TITAN useful, please consider giving it a star!</sub><br><br>
-  <img src="https://img.shields.io/github/stars/mahmoud20138/TITAN-Market-Intelligence?style=social" alt="Star this repo">
+  <sub>If you find TITAN useful, please consider giving it a star! It helps others discover the project.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mahmoud20138/TITAN-Market-Intelligence/stargazers">
+    <img src="https://img.shields.io/github/stars/mahmoud20138/TITAN-Market-Intelligence?style=social" alt="Star this repo">
+  </a>
+  <a href="https://github.com/mahmoud20138/TITAN-Market-Intelligence/issues">
+    <img src="https://img.shields.io/github/issues/mahmoud20138/TITAN-Market-Intelligence?style=social" alt="Issues">
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <sub>Disclaimer: This software is for educational and research purposes only. It is not financial advice. 
+  Always do your own research and consult with a qualified financial advisor before making trading decisions.</sub>
 </p>
