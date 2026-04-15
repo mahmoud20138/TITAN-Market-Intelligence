@@ -27,9 +27,11 @@
 
 ---
 
-<p align="center">
-  <img src="https://via.placeholder.com/900x400/0a1628/00d4ff?text=TITAN+Market+Intelligence+Dashboard" alt="TITAN Dashboard Preview" width="90%">
-</p>
+## About
+
+> **138-module multi-analyst market intelligence system** -- macro, cross-asset, geopolitical, alternative data analysts with FastAPI, multi-AI providers, ML, and Telegram/email alerts
+
+TITAN Market Intelligence is a production-grade, multi-agent AI system designed to function like a real institutional research desk. It deploys 10 specialized senior analysts (each commanding 4-8 sub-agents for a total of 55) that analyze markets in parallel across every dimension -- from price structure and quantitative signals to macroeconomics, sentiment, cross-asset correlations, sector rotation, volatility regimes, seasonal patterns, geopolitical risks, and alternative data. A Chief Investment Officer (CIO) engine fuses all analyst outputs through a weighted consensus algorithm with conflict detection and regime-adaptive adjustments, producing conviction-scored recommendations delivered in real-time via a FastAPI dashboard, WebSocket streaming, Telegram, Email, Discord, and Slack alerts.
 
 ---
 
@@ -62,10 +64,6 @@
 
 ## What is TITAN?
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x250/1a1a2e/e94560?text=10+Analysts+%2B+55+Sub-Agents+%3D+Consensus+Intelligence" alt="TITAN Overview" width="85%">
-</p>
-
 TITAN Market Intelligence is a **production-grade multi-agent AI system** that simulates a real investment research desk:
 
 - **10 specialist senior analysts** run in parallel, each with 4-8 dedicated sub-agents (55 total)
@@ -83,10 +81,6 @@ TITAN Market Intelligence is a **production-grade multi-agent AI system** that s
 ---
 
 ## Key Features
-
-<p align="center">
-  <img src="https://via.placeholder.com/850x300/16213e/0f3460?text=Multi-Agent+%7C+ML-Powered+%7C+Real-Time+%7C+Production-Ready" alt="Features" width="85%">
-</p>
 
 | Category | Features |
 |----------|----------|
@@ -106,10 +100,6 @@ TITAN Market Intelligence is a **production-grade multi-agent AI system** that s
 ---
 
 ## System Architecture
-
-<p align="center">
-  <img src="https://via.placeholder.com/900x500/0d1117/58a6ff?text=Architecture+Diagram" alt="Architecture" width="90%">
-</p>
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -198,10 +188,6 @@ Dashboard  WebSocket  Alerts    AI Narrative
 ---
 
 ## The 10 Senior Analysts & 55 Sub-Agents
-
-<p align="center">
-  <img src="https://via.placeholder.com/900x300/1b1b2f/e23e57?text=10+Analysts+%2B+55+Sub-Agents+%3D+Complete+Market+Coverage" alt="Analysts" width="85%">
-</p>
 
 ### Analyst Overview
 
@@ -331,10 +317,6 @@ Dashboard  WebSocket  Alerts    AI Narrative
 
 ## Consensus Engine (CIO)
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x250/2d132c/ee4540?text=Weighted+Consensus+%2B+Conflict+Detection+%2B+Conviction+Scoring" alt="CIO" width="85%">
-</p>
-
 The **Chief Investment Officer (CIO)** is the master orchestrator that collects all 10 analyst reports and produces a final conviction-scored recommendation.
 
 ### How It Works
@@ -409,10 +391,6 @@ Step 7: Generates full audit trail + AI narrative
 
 ## ML / AI Models
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x200/0f0f23/7c3aed?text=9+ML+Models+Running+in+Parallel" alt="ML Models" width="85%">
-</p>
-
 | Model | Type | Sub-Agent | Analyst | Purpose |
 |-------|------|-----------|---------|---------|
 | **LSTM** | Deep Learning (Recurrent) | `lstm_predictor` | Quantitative | Time-series price prediction |
@@ -438,10 +416,6 @@ The 3 primary ML models (LSTM, XGBoost, Transformer) **vote independently** and 
 ---
 
 ## Supported Instruments (25+)
-
-<p align="center">
-  <img src="https://via.placeholder.com/800x200/1a1a2e/0ea5e9?text=Forex+%7C+Indices+%7C+Commodities+%7C+Crypto+%7C+US+Stocks" alt="Instruments" width="85%">
-</p>
 
 | Category | Instruments | Count |
 |----------|------------|-------|
@@ -471,10 +445,6 @@ The 3 primary ML models (LSTM, XGBoost, Transformer) **vote independently** and 
 
 ## Data Sources & APIs
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x180/1e293b/22d3ee?text=7+Data+Sources+%2B+3-Layer+Cache+%2B+Fallback" alt="Data Sources" width="85%">
-</p>
-
 | Source | Type | Data Provided | Rate Limit | Status |
 |--------|------|--------------|------------|--------|
 | **MetaTrader 5** | Local Bridge | OHLCV, tick, order book, symbol info | Unlimited | Primary |
@@ -494,10 +464,6 @@ MT5 Live Data  →  Cached Data (L1/L2)  →  Yahoo Finance  →  GBM Simulation
 ---
 
 ## FastAPI Dashboard & REST API
-
-<p align="center">
-  <img src="https://via.placeholder.com/900x250/0f172a/38bdf8?text=6+Dashboard+Pages+%2B+30%2B+API+Endpoints+%2B+WebSocket" alt="Dashboard" width="90%">
-</p>
 
 ### Web Dashboard (6 Pages)
 
@@ -592,10 +558,6 @@ MT5 Live Data  →  Cached Data (L1/L2)  →  Yahoo Finance  →  GBM Simulation
 
 ## LLM Integration (4 Providers)
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x180/1c1917/a78bfa?text=4+AI+Providers+%2B+Priority+Fallback+%2B+Hot+Reload" alt="LLM" width="85%">
-</p>
-
 AI-powered narrative generation for every recommendation with automatic fallback chain:
 
 ```
@@ -646,10 +608,6 @@ llm:
 
 ## Scan Scheduler
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x180/14532d/22c55e?text=5+Scan+Types+%2B+Manual+Trigger+%2B+Adaptive+Analysis" alt="Scheduler" width="85%">
-</p>
-
 | Scan Type | Interval | Analysts | Symbols | Purpose |
 |-----------|----------|----------|---------|---------|
 | **PULSE** | 90 seconds | 2 (Market Structure, Cross-Asset) | 4 majors | Quick price monitoring |
@@ -679,10 +637,6 @@ curl -X POST http://localhost:8000/api/v1/system/scan/trigger \
 ---
 
 ## Alert System
-
-<p align="center">
-  <img src="https://via.placeholder.com/800x180/7f1d1d/fca5a5?text=5+Alert+Channels+%2B+Conviction+Filter+%2B+Rate+Limiting" alt="Alerts" width="85%">
-</p>
 
 | Channel | Protocol | Min Conviction | Format | Config |
 |---------|----------|---------------|--------|--------|
@@ -714,10 +668,6 @@ curl -X POST http://localhost:8000/api/v1/system/scan/trigger \
 ---
 
 ## Data Pipeline
-
-<p align="center">
-  <img src="https://via.placeholder.com/800x180/0c4a6e/7dd3fc?text=MT5+Bridge+%2B+Data+Manager+%2B+3-Layer+Cache+%2B+Simulation" alt="Pipeline" width="85%">
-</p>
 
 ### MT5 Bridge (Thread-Safe)
 
@@ -759,10 +709,6 @@ curl -X POST http://localhost:8000/api/v1/system/scan/trigger \
 ---
 
 ## Results & Output Example
-
-<p align="center">
-  <img src="https://via.placeholder.com/900x350/052e16/4ade80?text=Sample+Recommendation+Output" alt="Output" width="90%">
-</p>
 
 ### Recommendation Output
 
